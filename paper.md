@@ -26,7 +26,7 @@ Doubly connected confocal annuli lie outside the simply connected planar theorem
 
 **Keywords.** Pólya's conjecture; Dirichlet Laplacian; Weyl law; confocal elliptic annuli; Mathieu functions; Prüfer angle; Courant-Fischer monotonicity; interval arithmetic; Lean 4.
 
-*Version 1.0, 2026-12-20. This work is licensed under CC BY 4.0; the accompanying code is MIT-licensed.*
+*Version 1.0.1, 2026-12-20. DOI: [doi:10.5281/zenodo.25455896](https://doi.org/10.5281/zenodo.25455896). This work is licensed under CC BY 4.0; the accompanying code is MIT-licensed.*
 
 # Introduction and Main Results {#sec.intro}
 
@@ -705,7 +705,7 @@ We have established Dirichlet Pólya's conjecture $N_D(k; \Omega) \le \frac{|\Om
 
 # Code and data {#sec.code}
 
-The code and data are archived at https://github.com/mik-tf/polya-dirichlet-all-2d-confocal-elliptic-annuli; the archived DOI is added in version 1.0.1. The repository contains:
+The code and data are archived at https://github.com/mik-tf/polya-dirichlet-all-2d-confocal-elliptic-annuli (DOI: 10.5281/zenodo.25455896). The repository contains:
 
 - `code/`: all thirteen zero-`libm` C99 interval certifiers, the independent exact Mathieu RK4/Sturm cross-check `exact_mathieu_crosscheck.c`, the exact rational seam and Table 4 certificate `verify_seam_and_algebra.py`, the build and audit driver `build_and_verify.sh`, the manifest checker `crosscheck_manifest.py`, and the figure generator `make_figures.py`;
 - `results/`: archived `-O0 == -O2` byte-identical certificate transcripts, binary audit logs (`FMA = 0`, `libm = 0`), and the complete SHA-256 ledger `manifest_sha256.json`;

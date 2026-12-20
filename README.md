@@ -2,7 +2,9 @@
 
 **Author:** Michaël Perreault (ORCID [0009-0003-0017-7658](https://orcid.org/0009-0003-0017-7658), Independent researcher)
 
-Version 1.0, 2026-12-20.
+Version 1.0.1, 2026-12-20.
+
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25455896.svg)](https://doi.org/10.5281/zenodo.25455896)
 
 This repository archives the research paper, plain-language companion introduction, self-contained zero-`libm` C99 interval certifier suite, certified transcripts, vector figures, and standalone zero-Mathlib Lean 4 formalization proving Dirichlet Pólya's conjecture across the entire two-parameter family of all two-dimensional confocal elliptic annuli $\Omega(\mu_1, \mu_1 + h)$ for every $\mu_1 \in [0, \infty)$ (including the degenerate focal-slit limit $\mu_1 = 0$ and the circular-annulus limit $\mu_1 \to \infty$), every $h \in (0, \infty)$, and every wavenumber $k \ge 0$.
 
