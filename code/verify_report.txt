@@ -1,0 +1,48 @@
+# Binary Rigor & Per-Certifier -O0 == -O2 Output Hash Audit (gcc 13.3.0, x86_64 Linux)
+# Flags: -std=c99 -Wall -ffp-contract=off -frounding-math -fno-fast-math -mno-fma
+# All 13 formal certifiers: libm=0 (NEEDED: libc.so.6 only), FMA=0, -O0 == -O2 byte-identical
+
+radial_turning_constants_cert        O0  FMA=0 libm=0 NEEDED=[libc.so.6]
+radial_turning_constants_cert        O2  FMA=0 libm=0 NEEDED=[libc.so.6]
+  O0_EQ_O2_OUTPUT radial_turning_constants.txt   o0_sha256=8f0986eefc22ea14f853a4ef6c178a56347fad475a7c0149290dd43938164cd8 o2_sha256=8f0986eefc22ea14f853a4ef6c178a56347fad475a7c0149290dd43938164cd8 MATCH=YES
+radial_dirichlet_constants_cert      O0  FMA=0 libm=0 NEEDED=[libc.so.6]
+radial_dirichlet_constants_cert      O2  FMA=0 libm=0 NEEDED=[libc.so.6]
+  O0_EQ_O2_OUTPUT radial_dirichlet_constants.txt o0_sha256=bfc67e1092df403f9d8ea444852ac1a99066f2024e6ab4ea3794d2ac40465901 o2_sha256=bfc67e1092df403f9d8ea444852ac1a99066f2024e6ab4ea3794d2ac40465901 MATCH=YES
+radial_first_zero_cert               O0  FMA=0 libm=0 NEEDED=[libc.so.6]
+radial_first_zero_cert               O2  FMA=0 libm=0 NEEDED=[libc.so.6]
+  O0_EQ_O2_OUTPUT radial_first_zero_shards.txt   o0_sha256=b56f60483547e9f9dc8138d292cbfb8f9cd10dee1832a4c542d2690e980c94f7 o2_sha256=b56f60483547e9f9dc8138d292cbfb8f9cd10dee1832a4c542d2690e980c94f7 MATCH=YES
+thin_radial_offset_cert              O0  FMA=0 libm=0 NEEDED=[libc.so.6]
+thin_radial_offset_cert              O2  FMA=0 libm=0 NEEDED=[libc.so.6]
+  O0_EQ_O2_OUTPUT thin_radial_offset.txt         o0_sha256=cabd5e1aabde423570221692ece3fba9714ffdd093845a6610739ff69053b736 o2_sha256=cabd5e1aabde423570221692ece3fba9714ffdd093845a6610739ff69053b736 MATCH=YES
+thin_strip_cert                      O0  FMA=0 libm=0 NEEDED=[libc.so.6]
+thin_strip_cert                      O2  FMA=0 libm=0 NEEDED=[libc.so.6]
+  O0_EQ_O2_OUTPUT thin_strip.txt                 o0_sha256=3d965e820f72768e2d230af3f3aac04c8002baff12d1389a4b85e360cd7eeb0b o2_sha256=3d965e820f72768e2d230af3f3aac04c8002baff12d1389a4b85e360cd7eeb0b MATCH=YES
+outer_low_h_cert                     O0  FMA=0 libm=0 NEEDED=[libc.so.6]
+outer_low_h_cert                     O2  FMA=0 libm=0 NEEDED=[libc.so.6]
+  O0_EQ_O2_OUTPUT outer_low_h_fronts.txt         o0_sha256=46c92b87f25e2210681908627d19b7530fe02c7fd9d22efbe86b9a800a4088be o2_sha256=46c92b87f25e2210681908627d19b7530fe02c7fd9d22efbe86b9a800a4088be MATCH=YES
+outer_halfplane_cert                 O0  FMA=0 libm=0 NEEDED=[libc.so.6]
+outer_halfplane_cert                 O2  FMA=0 libm=0 NEEDED=[libc.so.6]
+  O0_EQ_O2_OUTPUT outer_halfplane_sample.txt     o0_sha256=fda01657f313f9429c314e608d670969c9817bff305e554699780aa6a8042a83 o2_sha256=fda01657f313f9429c314e608d670969c9817bff305e554699780aa6a8042a83 MATCH=YES
+angular_highk_cert                   O0  FMA=0 libm=0 NEEDED=[libc.so.6]
+angular_highk_cert                   O2  FMA=0 libm=0 NEEDED=[libc.so.6]
+  O0_EQ_O2_OUTPUT angular_highk.txt              o0_sha256=0bacd13739aef6f3b9b4d5ddfa8f2e97aeb6446fae6d914aa2455af6d0a1eb10 o2_sha256=0bacd13739aef6f3b9b4d5ddfa8f2e97aeb6446fae6d914aa2455af6d0a1eb10 MATCH=YES
+angular_allk_cert                    O0  FMA=0 libm=0 NEEDED=[libc.so.6]
+angular_allk_cert                    O2  FMA=0 libm=0 NEEDED=[libc.so.6]
+  O0_EQ_O2_OUTPUT angular_allk.txt               o0_sha256=fab9ec6d6d60e9a058fab89a17ffe772585a480948a9f5a6e67ccc3ecb637490 o2_sha256=fab9ec6d6d60e9a058fab89a17ffe772585a480948a9f5a6e67ccc3ecb637490 MATCH=YES
+global_ktail_cert                    O0  FMA=0 libm=0 NEEDED=[libc.so.6]
+global_ktail_cert                    O2  FMA=0 libm=0 NEEDED=[libc.so.6]
+  O0_EQ_O2_OUTPUT global_ktail.txt               o0_sha256=53af1d3fd5e5d2d1b4a4f70729c5f36dca99fbe0fa4e213d6a4a7889f4121dfc o2_sha256=53af1d3fd5e5d2d1b4a4f70729c5f36dca99fbe0fa4e213d6a4a7889f4121dfc MATCH=YES
+outer_mu2_closure_cert               O0  FMA=0 libm=0 NEEDED=[libc.so.6]
+outer_mu2_closure_cert               O2  FMA=0 libm=0 NEEDED=[libc.so.6]
+  O0_EQ_O2_OUTPUT outer_stitch.txt               o0_sha256=e8726549633f11190eeec3f002a1489040b7c50c4e71950140872e88bef0c543 o2_sha256=e8726549633f11190eeec3f002a1489040b7c50c4e71950140872e88bef0c543 MATCH=YES
+core_ktail_cert                      O0  FMA=0 libm=0 NEEDED=[libc.so.6]
+core_ktail_cert                      O2  FMA=0 libm=0 NEEDED=[libc.so.6]
+  O0_EQ_O2_OUTPUT core_ktail.txt                 o0_sha256=37d088efb3b58ccde1d61e2eba5b762bc40b313561aba34cc0214c49827e7244 o2_sha256=37d088efb3b58ccde1d61e2eba5b762bc40b313561aba34cc0214c49827e7244 MATCH=YES
+core_closure_cert                    O0  FMA=0 libm=0 NEEDED=[libc.so.6]
+core_closure_cert                    O2  FMA=0 libm=0 NEEDED=[libc.so.6]
+  O0_EQ_O2_OUTPUT stitch_all.txt                 o0_sha256=313d533dd71f04dfbd36ec7fe8916eab237a2c42c5467963e3670b013d9cc793 o2_sha256=313d533dd71f04dfbd36ec7fe8916eab237a2c42c5467963e3670b013d9cc793 MATCH=YES
+exact_mathieu_crosscheck             O0  FMA=0 libm=1 NEEDED=[libm.so.6] [libc.so.6]
+exact_mathieu_crosscheck             O2  FMA=0 libm=1 NEEDED=[libm.so.6] [libc.so.6]
+  O0_EQ_O2_OUTPUT exact_mathieu_crosscheck.txt   o0_sha256=7741850aea92faf31324ad01775caf171bedfcfb14ddc41d3df00b44097edea0 o2_sha256=7741850aea92faf31324ad01775caf171bedfcfb14ddc41d3df00b44097edea0 MATCH=YES
+
+SUMMARY: 13 formal certifiers libm=0 FMA=0; 14/14 binaries FMA=0 and -O0 == -O2 byte-identical

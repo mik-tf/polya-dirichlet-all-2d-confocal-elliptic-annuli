@@ -1,0 +1,50 @@
+ZERO-LIBM build  LN2=[0.6931471805599384,0.69314718055995195]  delta_r=1.2695  ETA=0.02 J<=0.661535
+COUNT S_base blocks=720/720 (kappa in [0,11520]) minD=2.0000e-06
+COUNT S_0 (Hj=0.21875) blocks=600/600 (kappa in [0,9600]) minD=2.0000e-06
+COUNT S_1 (Hj=0.18750) blocks=628/628 (kappa in [0,10048]) minD=2.0000e-06
+COUNT S_2 (Hj=0.15625) blocks=680/680 (kappa in [0,10880]) minD=2.0000e-06
+COUNT S_3 (Hj=0.12500) blocks=740/740 (kappa in [0,11840]) minD=2.0000e-06
+COUNT S_4 (Hj=0.09375) blocks=832/832 (kappa in [0,13312]) minD=2.0000e-06
+COUNT S_5 (Hj=0.06250) blocks=996/996 (kappa in [0,15936]) minD=2.0000e-06
+COUNT S_6 (Hj=0.03125) blocks=1412/1412 (kappa in [0,22592]) minD=2.0000e-06
+VTABLE cells=10155 kappa in [256,501381] V(1e3)<=615.4 V(1e5)<=9700.19 (Vaaler bound) V2(1e3)<=237.7 V2(1e5)<=5186.24 (refined Vaaler bound)
+RESULT FRONT1 thick half-plane certified separately by outer_halfplane_cert
+ROW Hj=0.03125 M=7.25 H'=7.28125 del<=1.8952e-06 dM<=9.3941e-01 K_disk=2.25 kappa_tail=156967 vaaler_from=22245.8 countD=2.0000e-06 strips=7 STITCH
+TAILCUT Hj=0.03125 M=7.25 Yb<=9.3941e-01 fa=1.01 fb=1.01 ycells=128 kappa_tail=156967
+FRONT2 Hj=0.03125 M_out<=7.25
+RESULT FRONT2 rows [0,1) done
+ZERO-LIBM build  LN2=[0.6931471805599384,0.69314718055995195]  delta_r=1.2695  ETA=0.02 J<=0.661535
+ROW Hj=0.0625 M=7.25 H'=7.3125 del<=1.7803e-06 dM<=8.8250e-01 K_disk=2.25 kappa_tail=152592 vaaler_from=15653.2 countD=2.0000e-06 strips=6 STITCH
+TAILCUT Hj=0.0625 M=7.25 Yb<=8.8250e-01 fa=1.01 fb=1.01 ycells=126 kappa_tail=152592
+FRONT2 Hj=0.0625 M_out<=7.25
+RESULT FRONT2 rows [1,2) done
+ZERO-LIBM build  LN2=[0.6931471805599384,0.69314718055995195]  delta_r=1.2695  ETA=0.02 J<=0.661535
+ROW Hj=0.09375 M=7.1875 H'=7.28125 del<=1.8952e-06 dM<=8.2903e-01 K_disk=2.25 kappa_tail=149083 vaaler_from=13066.6 countD=2.0000e-06 strips=5 STITCH
+TAILCUT Hj=0.09375 M=7.1875 Yb<=8.2903e-01 fa=1.01 fb=1.01 ycells=125 kappa_tail=149083
+FRONT2 Hj=0.09375 M_out<=7.1875
+RESULT FRONT2 rows [2,3) done
+ZERO-LIBM build  LN2=[0.6931471805599384,0.69314718055995195]  delta_r=1.2695  ETA=0.02 J<=0.661535
+ROW Hj=0.125 M=7.1875 H'=7.3125 del<=1.7803e-06 dM<=7.7880e-01 K_disk=2.25 kappa_tail=155509 vaaler_from=11610.6 countD=2.0000e-06 strips=4 STITCH
+TAILCUT Hj=0.125 M=7.1875 Yb<=7.7880e-01 fa=1.01 fb=1.01 ycells=124 kappa_tail=155509
+FRONT2 Hj=0.125 M_out<=7.1875
+RESULT FRONT2 rows [3,4) done
+ZERO-LIBM build  LN2=[0.6931471805599384,0.69314718055995195]  delta_r=1.2695  ETA=0.02 J<=0.661535
+ROW Hj=0.15625 M=7.125 H'=7.28125 del<=1.8952e-06 dM<=7.3162e-01 K_disk=2.25 kappa_tail=155116 vaaler_from=10696.4 countD=2.0000e-06 strips=3 STITCH
+TAILCUT Hj=0.15625 M=7.125 Yb<=7.3162e-01 fa=1.01 fb=1.01 ycells=122 kappa_tail=155116
+FRONT2 Hj=0.15625 M_out<=7.125
+RESULT FRONT2 rows [4,5) done
+ZERO-LIBM build  LN2=[0.6931471805599384,0.69314718055995195]  delta_r=1.2695  ETA=0.02 J<=0.661535
+ROW Hj=0.1875 M=7.125 H'=7.3125 del<=1.7803e-06 dM<=6.8729e-01 K_disk=2.25 kappa_tail=150844 vaaler_from=9844.59 countD=2.0000e-06 strips=2 STITCH
+TAILCUT Hj=0.1875 M=7.125 Yb<=6.8729e-01 fa=1.01 fb=1.01 ycells=121 kappa_tail=150844
+FRONT2 Hj=0.1875 M_out<=7.125
+RESULT FRONT2 rows [5,6) done
+ZERO-LIBM build  LN2=[0.6931471805599384,0.69314718055995195]  delta_r=1.2695  ETA=0.02 J<=0.661535
+ROW Hj=0.21875 M=7.0625 H'=7.28125 del<=1.8952e-06 dM<=6.4565e-01 K_disk=2.25 kappa_tail=151987 vaaler_from=9412.24 countD=2.0000e-06 strips=1 STITCH
+TAILCUT Hj=0.21875 M=7.0625 Yb<=6.4565e-01 fa=1.01 fb=1.01 ycells=120 kappa_tail=151987
+FRONT2 Hj=0.21875 M_out<=7.0625
+RESULT FRONT2 rows [6,7) done
+ZERO-LIBM build  LN2=[0.6931471805599384,0.69314718055995195]  delta_r=1.2695  ETA=0.02 J<=0.661535
+ROW Hj=0.25 M=7.0625 H'=7.3125 del<=1.7803e-06 dM<=6.0653e-01 K_disk=2.25 kappa_tail=157214 vaaler_from=9216.73 countD=2.0000e-06 strips=0 STITCH
+TAILCUT Hj=0.25 M=7.0625 Yb<=6.0653e-01 fa=1.01 fb=1.01 ycells=119 kappa_tail=157214
+FRONT2 Hj=0.25 M_out<=7.0625
+RESULT FRONT2 rows [7,8) done

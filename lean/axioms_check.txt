@@ -1,0 +1,31 @@
+'PolyaConfocalFull2D.one_sub_sqrt_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyaConfocalFull2D.one_sub_sqrt_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyaConfocalFull2D.inner_excess_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyaConfocalFull2D.two_mul_inner_excess_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyaConfocalFull2D.areaExcess_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyaConfocalFull2D.areaExcess_le_eps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyaConfocalFull2D.exact_inner_radius_envelope' depends on axioms: [propext]
+'PolyaConfocalFull2D.exact_inner_radius_tip_vanishes' does not depend on any axioms
+'PolyaConfocalFull2D.shifted_mathieu_form_mono' does not depend on any axioms
+'PolyaConfocalFull2D.shifted_mathieu_eig_lower_bound' does not depend on any axioms
+'PolyaConfocalFull2D.circular_comparison_polya' depends on axioms: [propext]
+'PolyaConfocalFull2D.column_split_boundary_cancel' does not depend on any axioms
+'PolyaConfocalFull2D.hThin_f64_pos' does not depend on any axioms
+'PolyaConfocalFull2D.hThin_f64_lt_hOut' does not depend on any axioms
+'PolyaConfocalFull2D.hThin_f64_lt_mu2Split' does not depend on any axioms
+'PolyaConfocalFull2D.hThin_f64_close_to_nom' does not depend on any axioms
+'PolyaConfocalFull2D.seam_mu2_overlap_strict' does not depend on any axioms
+'PolyaConfocalFull2D.seam_tip_strict' does not depend on any axioms
+'PolyaConfocalFull2D.kremBands_length' does not depend on any axioms
+'PolyaConfocalFull2D.kremBands_contiguous' does not depend on any axioms
+'PolyaConfocalFull2D.kremBands_monotone' does not depend on any axioms
+'PolyaConfocalFull2D.core_triangle_inside_krem' does not depend on any axioms
+'PolyaConfocalFull2D.krem_area_bounds' does not depend on any axioms
+'PolyaConfocalFull2D.full_2d_plane_partition_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyaConfocalFull2D.certifierSources_count' does not depend on any axioms
+'PolyaConfocalFull2D.certifierSources_valid_hex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyaConfocalFull2D.polya_dirichlet_all_2d_confocal_elliptic_annuli_master' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolyaConfocalFull2D.finite_plus_tail_all_k' does not depend on any axioms
+'PolyaConfocalFull2D.witness_satisfies_master' depends on axioms: [propext, Classical.choice, Quot.sound]

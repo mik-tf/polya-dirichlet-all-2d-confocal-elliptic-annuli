@@ -1,0 +1,22 @@
+ZERO-LIBM build  LN2=[0.6931471805599384,0.69314718055995195]  ETA=0.02 J<=0.661535 HVNKL=48
+ROW Hj=5.125 M=0 H'=5.125 del<=7.0718e-05 dM<=1.0608e-04 K_disk=2.25 kappa_tail=inf vaaler_from=0 countD=-2.0000e+00 strips=1 dr=1.4253 gap
+TAILCUT Hj=5.125 M=0 Yb<=1.4142e-04 ycells=1 kappa_tail=inf
+HOUT Hj=5.125 gap
+ROW Hj=5.1875 M=0 H'=5.1875 del<=6.2408e-05 dM<=9.3611e-05 K_disk=2.25 kappa_tail=inf vaaler_from=0 countD=-2.0000e+00 strips=1 dr=1.4253 gap
+TAILCUT Hj=5.1875 M=0 Yb<=1.2480e-04 ycells=1 kappa_tail=inf
+HOUT Hj=5.1875 gap
+ROW Hj=5.25 M=0 H'=5.25 del<=5.5074e-05 dM<=8.2611e-05 K_disk=2.25 kappa_tail=18653.9 vaaler_from=976.726 countD=1.0000e-04 strips=1 dr=1.4253 STITCH
+TAILCUT Hj=5.25 M=0 Yb<=1.1014e-04 ycells=1 kappa_tail=18653.9
+HOUT Hj=5.25 CERTIFIED_M0
+ROW Hj=5.3125 M=0 H'=5.3125 del<=4.8603e-05 dM<=7.2904e-05 K_disk=2.25 kappa_tail=14249.2 vaaler_from=963.466 countD=1.0000e-04 strips=1 dr=1.4253 STITCH
+TAILCUT Hj=5.3125 M=0 Yb<=9.7199e-05 ycells=1 kappa_tail=14249.2
+HOUT Hj=5.3125 CERTIFIED_M0
+ROW Hj=5.375 M=0 H'=5.375 del<=4.2892e-05 dM<=6.4337e-05 K_disk=2.25 kappa_tail=11251.5 vaaler_from=952.244 countD=1.0000e-04 strips=1 dr=1.4253 STITCH
+TAILCUT Hj=5.375 M=0 Yb<=8.5778e-05 ycells=1 kappa_tail=11251.5
+HOUT Hj=5.375 CERTIFIED_M0
+ROW Hj=5.4375 M=0 H'=5.4375 del<=3.7852e-05 dM<=5.6777e-05 K_disk=2.25 kappa_tail=9256.44 vaaler_from=942.532 countD=1.0000e-04 strips=1 dr=1.4253 STITCH
+TAILCUT Hj=5.4375 M=0 Yb<=7.5699e-05 ycells=1 kappa_tail=9256.44
+HOUT Hj=5.4375 CERTIFIED_M0
+ROW Hj=5.5 M=0 H'=5.5 del<=3.3404e-05 dM<=5.0106e-05 K_disk=2.25 kappa_tail=7716.66 vaaler_from=933.831 countD=1.0000e-04 strips=1 dr=1.4253 STITCH
+TAILCUT Hj=5.5 M=0 Yb<=6.6805e-05 ycells=1 kappa_tail=7716.66
+HOUT Hj=5.5 CERTIFIED_M0

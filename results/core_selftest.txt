@@ -1,0 +1,1 @@
+SELFTEST sturm_checked=624 mismatches=0 J0_240=1 r2_tip=0.00000000 PASS

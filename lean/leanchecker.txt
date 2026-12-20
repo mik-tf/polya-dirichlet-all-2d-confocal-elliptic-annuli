@@ -1,0 +1,5 @@
+command: ulimit -s unlimited && lake env leanchecker PolyaConfocalFull2D
+toolchain: leanprover/lean4:v4.36.0
+exit_code: 0
+status: PASS
+CHECK_MAX_RSS_KB=1880116

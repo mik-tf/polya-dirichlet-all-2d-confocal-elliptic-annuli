@@ -1,0 +1,40 @@
+airy leaves 22 runs 48 skip 29 fail 0 maxdep 1 minphi 2.359706364 at [0x1p-4,0x1.4p-4]x[0x1p-3,0x1.1p-3]
+weber leaves 2143 runs 6365 skip 0 fail 0 maxdep 8 minphi 2.353777213 at [0x1p-5,0x1.8p-5]x[0x1.0ep+2,0x1.0fp+2]
+exp leaves 20887 runs 61621 skip 0 fail 0 maxdep 9 minphi 2.353775443 at [0x1.4p+0,0x1.41p+0]x[0x1.84p+5,0x1.86p+5]
+exptail leaves 86 runs 164 skip 0 fail 0 maxdep 10 minphi 2.353789386 at [-0x1.8p+2,-0x1.8p+2]x[0x0p+0,0x1p-10]
+cells 241656304
+airy leaves 26 runs 56 skip 27 fail 0 maxdep 1 minphi 2.359172943 at [0x1p-5,0x1.8p-5]x[0x1.2p-3,0x1.3p-3]
+weber leaves 2260 runs 6716 skip 0 fail 0 maxdep 8 minphi 2.353777264 at [0x1.ap-3,0x1.a8p-3]x[0x1.1bp+2,0x1.1cp+2]
+exp leaves 20958 runs 61834 skip 0 fail 0 maxdep 9 minphi 2.353775297 at [0x1p-5,0x1.8p-5]x[0x1.24p+3,0x1.28p+3]
+exptail leaves 57 runs 106 skip 0 fail 0 maxdep 5 minphi 2.354381360 at [-0x1.8p+2,-0x1.8p+2]x[0x1.5p+0,0x1.6p+0]
+cells 236118508
+airy leaves 30 runs 61 skip 24 fail 0 maxdep 1 minphi 2.353889979 at [0x1.8p-5,0x1p-4]x[0x1p-5,0x1.8p-5]
+weber leaves 2450 runs 7286 skip 0 fail 0 maxdep 8 minphi 2.353792814 at [0x1.9p-3,0x1.98p-3]x[0x1.2bp+2,0x1.2cp+2]
+exp leaves 21099 runs 62257 skip 0 fail 0 maxdep 9 minphi 2.353776248 at [0x1.e48p+0,0x1.e5p+0]x[0x1.16p+5,0x1.18p+5]
+exptail leaves 52 runs 96 skip 0 fail 0 maxdep 4 minphi 2.356000326 at [-0x1.8p+2,-0x1.8p+2]x[0x1.a8p+4,0x1.acp+4]
+cells 236071961
+airy leaves 25 runs 55 skip 28 fail 0 maxdep 1 minphi 2.353950626 at [0x1p-5,0x1.8p-5]x[0x1.8p-5,0x1p-4]
+weber leaves 2645 runs 7871 skip 0 fail 0 maxdep 8 minphi 2.353776383 at [0x1.1cp-3,0x1.2p-3]x[0x1.b2p+2,0x1.b4p+2]
+exp leaves 21324 runs 62932 skip 0 fail 0 maxdep 9 minphi 2.353775481 at [0x1.6ap+0,0x1.6bp+0]x[0x1.9ap+5,0x1.9cp+5]
+exptail leaves 52 runs 96 skip 0 fail 0 maxdep 4 minphi 2.356543101 at [-0x1.8p+2,-0x1.8p+2]x[0x1.bp+4,0x1.b4p+4]
+cells 240319116
+airy leaves 23 runs 45 skip 27 fail 0 maxdep 1 minphi 2.354004534 at [0x1p-6,0x1p-5]x[0x1p-4,0x1.4p-4]
+weber leaves 2785 runs 8291 skip 0 fail 0 maxdep 8 minphi 2.353786863 at [0x1.9p-3,0x1.98p-3]x[0x1.4bp+2,0x1.4cp+2]
+exp leaves 21482 runs 63406 skip 0 fail 0 maxdep 9 minphi 2.353775193 at [0x1.f88p+0,0x1.f9p+0]x[0x1.22p+5,0x1.24p+5]
+exptail leaves 50 runs 92 skip 0 fail 0 maxdep 4 minphi 2.353844584 at [-0x1.8p+2,-0x1.8p+2]x[0x1.44p+4,0x1.48p+4]
+cells 241988161
+airy leaves 21 runs 44 skip 29 fail 0 maxdep 1 minphi 2.354034796 at [0x0p+0,0x1p-6]x[0x1.4p-4,0x1.8p-4]
+weber leaves 2899 runs 8633 skip 0 fail 0 maxdep 8 minphi 2.353776653 at [0x1.38p-3,0x1.3cp-3]x[0x1.dap+2,0x1.dcp+2]
+exp leaves 21525 runs 63535 skip 0 fail 0 maxdep 9 minphi 2.353775028 at [0x1.94p-1,0x1.98p-1]x[0x1.6ep+5,0x1.7p+5]
+exptail leaves 45 runs 82 skip 0 fail 0 maxdep 4 minphi 2.353811100 at [-0x1.8p+2,-0x1.8p+2]x[0x1.54p+4,0x1.58p+4]
+cells 238977383
+airy leaves 20 runs 43 skip 30 fail 0 maxdep 1 minphi 2.356634138 at [0x1.6p-3,0x1.8p-3]x[0x1.cp-3,0x1.dp-3]
+weber leaves 2997 runs 8927 skip 0 fail 0 maxdep 8 minphi 2.353775126 at [0x1.84p-3,0x1.88p-3]x[0x1.e8p+2,0x1.eap+2]
+exp leaves 21729 runs 64147 skip 0 fail 0 maxdep 9 minphi 2.353775233 at [0x1.97p+0,0x1.978p+0]x[0x1.e8p+4,0x1.ecp+4]
+exptail leaves 41 runs 74 skip 0 fail 0 maxdep 3 minphi 2.354677084 at [-0x1.8p+2,-0x1.8p+2]x[0x1.64p+4,0x1.68p+4]
+cells 237398146
+airy leaves 18 runs 39 skip 31 fail 0 maxdep 1 minphi 2.356507313 at [0x1.8p-3,0x1.ap-3]x[0x1.ep-3,0x1.fp-3]
+weber leaves 3142 runs 9362 skip 0 fail 0 maxdep 8 minphi 2.353777638 at [0x1.7p-3,0x1.74p-3]x[0x1.fap+2,0x1.fcp+2]
+exp leaves 21971 runs 64873 skip 0 fail 0 maxdep 9 minphi 2.353775582 at [0x1.ep+0,0x1.e08p+0]x[0x1.b8p+5,0x1.bap+5]
+exptail leaves 41 runs 74 skip 0 fail 0 maxdep 3 minphi 2.354859629 at [-0x1.8p+2,-0x1.8p+2]x[0x1.7cp+4,0x1.8p+4]
+cells 240347659

@@ -1,0 +1,34 @@
+{
+  "title": "Dirichlet Pólya's Conjecture for All Two-Dimensional Confocal Elliptic Annuli",
+  "version": "1.0",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/mik-tf/polya-dirichlet-all-2d-confocal-elliptic-annuli",
+      "relation": "isSupplementedBy",
+      "scheme": "url"
+    }
+  ],
+  "description": "We prove Pólya's conjecture for the Dirichlet Laplacian across the entire two-parameter family of all two-dimensional confocal elliptic annuli Omega(mu_1, mu_2), covering every inner confocal coordinate mu_1 in [0, infinity) (including the degenerate focal-slit domain mu_1 = 0 and the concentric circular-annulus limit mu_1 -> infinity), every radial thickness h = mu_2 - mu_1 in (0, infinity), and every wavenumber k >= 0. The half-plane [0, infinity) x (0, infinity) is partitioned with zero gaps into five certified regimes: a uniform thin strip (0 < h <= 0.15350, all mu_1 >= 0), an unbounded thick half-plane (h >= 5.25, all mu_1 >= 0), an unbounded large-mu_1 complement (mu_1 >= M_out(h)), an outer compact zone (mu_2 >= 2.00), and a compact core triangle K_core (mu_1 >= 0, h >= 0.15350, mu_1 + h < 2.00). A global all-frequency angular Mathieu remainder (E_ang <= 1.32, E_rot <= 1.04084) compresses the asymptotic tail threshold to K_tail <= 340 everywhere on the compact remainder, and Courant-Fischer monotonicity of shifted Mathieu eigenvalues s_m(q) = a_m(q) + 2q together with an exact tip-vanishing inner-radius envelope closes K_core in 1D (eps, kappa) slices without 2D box splitting. All thirteen formal numerical certificates are self-contained zero-libm C99 programs (0 FMA, NEEDED libc.so.6 only, byte-identical between -O0 and -O2), corroborated by an independent exact Mathieu spectrum cross-check (112/112 checks, 0 violations) and a standalone zero-Mathlib Lean 4 (v4.36.0) formalization of the algebraic bounds, exact rational seam cover, and conditional master assembly (0 sorry, leanchecker exit 0).",
+  "creators": [
+    {
+      "name": "Perreault, Michaël",
+      "orcid": "0009-0003-0017-7658",
+      "affiliation": "Independent researcher"
+    }
+  ],
+  "license": "cc-by-4.0",
+  "keywords": [
+    "Pólya's conjecture",
+    "Dirichlet Laplacian",
+    "Weyl law",
+    "confocal elliptic annuli",
+    "Mathieu functions",
+    "Prüfer angle",
+    "Courant-Fischer monotonicity",
+    "interval arithmetic",
+    "Lean 4"
+  ],
+  "language": "eng"
+}

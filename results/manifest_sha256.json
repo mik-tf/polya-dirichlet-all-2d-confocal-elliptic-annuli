@@ -1,0 +1,233 @@
+{
+  "schema": "polya-confocal-full2d-manifest/1",
+  "date": "2026-12-20",
+  "compiler": "gcc 13.3.0 (x86_64 Linux)",
+  "flags": "-std=c99 -Wall -ffp-contract=off -frounding-math -fno-fast-math -mno-fma",
+  "fma": 0,
+  "formal_libm": 0,
+  "o0_eq_o2": true,
+  "files": [
+    {
+      "path": "code/radial_turning_constants_cert.c",
+      "role": "Turning-point radial constant C_tp <= 0.4253",
+      "sha256": "fd0706fa273f37e1e22faa3a149a84556d055629680e7e0be3d28381b1550369",
+      "bytes": 12106
+    },
+    {
+      "path": "code/radial_dirichlet_constants_cert.c",
+      "role": "Dirichlet radial constant C_D* <= 0.2667",
+      "sha256": "48b3e6828266c2a19436e633c82ddbd64aa5e429c6098f0495f077056d834d40",
+      "bytes": 10015
+    },
+    {
+      "path": "code/radial_first_zero_cert.c",
+      "role": "Unconditional first-zero floor Phi_1 >= Phi_Ai-0.03",
+      "sha256": "92c0a9cea904f7af029f176dc03798c66201911fbc6f9364e0d6b0e7170e62bc",
+      "bytes": 12663
+    },
+    {
+      "path": "code/thin_radial_offset_cert.c",
+      "role": "All-mu_1 thin radial offset tau_U <= 0.40 (h<=0.18)",
+      "sha256": "0f1310b436779bd428b1369584a08da572be1e99a8968d59392df881a18f8c7d",
+      "bytes": 18783
+    },
+    {
+      "path": "code/thin_strip_cert.c",
+      "role": "Global thin strip h <= 0.15350 (all mu_1 >= 0)",
+      "sha256": "5e369c497f64e154bfe8b1a5b3cff31331a3678b12f5ab134f2c7a03f9efbfed",
+      "bytes": 22404
+    },
+    {
+      "path": "code/outer_low_h_cert.c",
+      "role": "Large-mu_1 M_out(h) on h in [0.03125, 0.25]",
+      "sha256": "382d8fdaed5e6e7ed542fd968d81f3b395cb320e845e9d3eb36351e9783061b9",
+      "bytes": 37872
+    },
+    {
+      "path": "code/outer_halfplane_cert.c",
+      "role": "Thick half-plane H_out=5.25 and M_out on [0.25,5.25)",
+      "sha256": "a0dd272c717317cd52932b7e1acf2eab6644d7d5ed517465ad2bcb0b3f4fe21d",
+      "bytes": 37629
+    },
+    {
+      "path": "code/angular_highk_cert.c",
+      "role": "High-k angular Mathieu remainder E_ang <= 1.32",
+      "sha256": "3b19b3468d7d148df443b8ca49a62390215269db2ec3b34aa7c0fd6328ad6860",
+      "bytes": 22498
+    },
+    {
+      "path": "code/angular_allk_cert.c",
+      "role": "Global all-k angular Mathieu remainder E_ang<=1.32",
+      "sha256": "ccfcb6aa2558379c2d309e218c5e10a0a4de0213555333bc56646975b33be234",
+      "bytes": 12120
+    },
+    {
+      "path": "code/global_ktail_cert.c",
+      "role": "Global asymptotic tail K_tail <= 340 (1,996 leaves)",
+      "sha256": "2defd9ebcda259c1d0ba35c7a40b10301b3997f64f7172b36b8dbd985b331ea2",
+      "bytes": 59072
+    },
+    {
+      "path": "code/outer_mu2_closure_cert.c",
+      "role": "Outer compact closure mu_2 >= 2.00 (168.5M cells)",
+      "sha256": "62a844bdc2acfc139113c1fbeaa45d3bebc5862c8a441dca866955333ce3e6cd",
+      "bytes": 68907
+    },
+    {
+      "path": "code/core_ktail_cert.c",
+      "role": "Core triangle K_tail refinement (721 leaves)",
+      "sha256": "afee61f9a4da11683891249649cc58390f723bd56f062267fa33514a6862090b",
+      "bytes": 58595
+    },
+    {
+      "path": "code/core_closure_cert.c",
+      "role": "Core triangle closure (154.2M cells) + seam stitch",
+      "sha256": "cc5a26081093bae4a0e614b474791db5aab749699b06de4109cf524dd6c99d41",
+      "bytes": 89757
+    },
+    {
+      "path": "code/exact_mathieu_crosscheck.c",
+      "role": "Independent exact Mathieu RK4 cross-check (112/112)",
+      "sha256": "7adfdc24441de78e08233daec1ec1e327b20ce9293f32a06bd00992b58461b70",
+      "bytes": 6543
+    },
+    {
+      "path": "results/angular_allk.txt",
+      "role": "Certified -O0 == -O2 transcript",
+      "sha256": "fab9ec6d6d60e9a058fab89a17ffe772585a480948a9f5a6e67ccc3ecb637490",
+      "bytes": 741
+    },
+    {
+      "path": "results/angular_highk.txt",
+      "role": "Certified -O0 == -O2 transcript",
+      "sha256": "0bacd13739aef6f3b9b4d5ddfa8f2e97aeb6446fae6d914aa2455af6d0a1eb10",
+      "bytes": 365
+    },
+    {
+      "path": "results/binary_audit.txt",
+      "role": "Certified -O0 == -O2 transcript",
+      "sha256": "0669a16e807284198254f0c11d7869c679310e56d5b4dcb69ecd2d48f550120e",
+      "bytes": 5354
+    },
+    {
+      "path": "results/core_ktail.txt",
+      "role": "Certified -O0 == -O2 transcript",
+      "sha256": "37d088efb3b58ccde1d61e2eba5b762bc40b313561aba34cc0214c49827e7244",
+      "bytes": 101257
+    },
+    {
+      "path": "results/core_selftest.txt",
+      "role": "Certified -O0 == -O2 transcript",
+      "sha256": "8b076e73b60356fbf0e88c1b3411d60a6a8dd197883bb23e5c559fbba4405e91",
+      "bytes": 72
+    },
+    {
+      "path": "results/core_slices_all.txt",
+      "role": "Certified -O0 == -O2 transcript",
+      "sha256": "3aad1d17f28de5a8b78e70a7f712f5354ed61719b1d762561581d77fc62f379f",
+      "bytes": 341676
+    },
+    {
+      "path": "results/exact_mathieu_crosscheck.txt",
+      "role": "Certified -O0 == -O2 transcript",
+      "sha256": "7741850aea92faf31324ad01775caf171bedfcfb14ddc41d3df00b44097edea0",
+      "bytes": 1836
+    },
+    {
+      "path": "results/global_ktail.txt",
+      "role": "Certified -O0 == -O2 transcript",
+      "sha256": "53af1d3fd5e5d2d1b4a4f70729c5f36dca99fbe0fa4e213d6a4a7889f4121dfc",
+      "bytes": 276490
+    },
+    {
+      "path": "results/outer_circ_all.txt",
+      "role": "Certified -O0 == -O2 transcript",
+      "sha256": "91ad34e96963bc421cf6f3094014a2f9ccba7692b0aab27e60e11dad3cff48cd",
+      "bytes": 5368
+    },
+    {
+      "path": "results/outer_conf_all.txt",
+      "role": "Certified -O0 == -O2 transcript",
+      "sha256": "be862432ded097e309fe82e87fa015b2e07eaeb1ca21cd632bb08c4c966e6c6d",
+      "bytes": 28497
+    },
+    {
+      "path": "results/outer_halfplane_fronts.txt",
+      "role": "Certified -O0 == -O2 transcript",
+      "sha256": "66383127c9092df6e88fdf9ccd772edb60c434bd76ba5c74009b711e3bbe0d6a",
+      "bytes": 12092
+    },
+    {
+      "path": "results/outer_halfplane_hout.txt",
+      "role": "Certified -O0 == -O2 transcript",
+      "sha256": "4b6fde937fc6d81af9c85d9898c058976e183c2ffac9bc862239f3260ad8aaea",
+      "bytes": 1744
+    },
+    {
+      "path": "results/outer_low_h_fronts.txt",
+      "role": "Certified -O0 == -O2 transcript",
+      "sha256": "46c92b87f25e2210681908627d19b7530fe02c7fd9d22efbe86b9a800a4088be",
+      "bytes": 3965
+    },
+    {
+      "path": "results/radial_dirichlet_constants.txt",
+      "role": "Certified -O0 == -O2 transcript",
+      "sha256": "bfc67e1092df403f9d8ea444852ac1a99066f2024e6ab4ea3794d2ac40465901",
+      "bytes": 1183
+    },
+    {
+      "path": "results/radial_first_zero_cover.txt",
+      "role": "Certified -O0 == -O2 transcript",
+      "sha256": "1544bddb0f48a4e5370bcf024998bc397503641de5e3988980623adb2ba37fc1",
+      "bytes": 264
+    },
+    {
+      "path": "results/radial_first_zero_probe.txt",
+      "role": "Certified -O0 == -O2 transcript",
+      "sha256": "c2635d77f7f0feeb9cce08d8f78a711958b97b2b1b697feaad03e41733f574e5",
+      "bytes": 160
+    },
+    {
+      "path": "results/radial_first_zero_shards.txt",
+      "role": "Certified -O0 == -O2 transcript",
+      "sha256": "b56f60483547e9f9dc8138d292cbfb8f9cd10dee1832a4c542d2690e980c94f7",
+      "bytes": 3750
+    },
+    {
+      "path": "results/radial_turning_constants.txt",
+      "role": "Certified -O0 == -O2 transcript",
+      "sha256": "8f0986eefc22ea14f853a4ef6c178a56347fad475a7c0149290dd43938164cd8",
+      "bytes": 810
+    },
+    {
+      "path": "results/stitch_all.txt",
+      "role": "Certified -O0 == -O2 transcript",
+      "sha256": "313d533dd71f04dfbd36ec7fe8916eab237a2c42c5467963e3670b013d9cc793",
+      "bytes": 1204
+    },
+    {
+      "path": "results/thin_radial_offset.txt",
+      "role": "Certified -O0 == -O2 transcript",
+      "sha256": "cabd5e1aabde423570221692ece3fba9714ffdd093845a6610739ff69053b736",
+      "bytes": 5811
+    },
+    {
+      "path": "results/thin_strip.txt",
+      "role": "Certified -O0 == -O2 transcript",
+      "sha256": "3d965e820f72768e2d230af3f3aac04c8002baff12d1389a4b85e360cd7eeb0b",
+      "bytes": 26066
+    },
+    {
+      "path": "code/verify_seam_and_algebra.py",
+      "role": "Exact rational seam-cover and algebraic identity certificate",
+      "sha256": "fefb82413dd3aaa9f03e1c5a50a2bcca22b285f6f605824005ade33c0483c391",
+      "bytes": 8802
+    },
+    {
+      "path": "results/verify_seam_and_algebra.txt",
+      "role": "Exact rational seam-cover and algebraic identity transcript",
+      "sha256": "570c805fed2a7c76348b5bfffc802ab6376c872391c260ae07130f9d2271129d",
+      "bytes": 1397
+    }
+  ]
+}

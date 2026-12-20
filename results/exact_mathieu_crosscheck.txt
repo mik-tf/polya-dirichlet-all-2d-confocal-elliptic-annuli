@@ -1,0 +1,18 @@
+EXACT_MATHIEU_CROSSCHECK geoms=16 kaps_per_geom=7
+  GEOM tip_slit_01535       mu1=0.0000 h=0.1535 mu2=0.1535 eps=0.97680 max_N= 1118 min_slack=   +0.3427 OK
+  GEOM near_tip_001_016     mu1=0.0100 h=0.1600 mu2=0.1700 eps=0.97165 max_N= 1168 min_slack=   +0.3570 OK
+  GEOM slit_h025            mu1=0.0000 h=0.2500 mu2=0.2500 eps=0.94001 max_N= 1866 min_slack=   +0.5511 OK
+  GEOM slit_h050            mu1=0.0000 h=0.5000 mu2=0.5000 eps=0.78645 max_N= 3624 min_slack=   +1.0398 OK
+  GEOM slit_h100            mu1=0.0000 h=1.0000 mu2=1.0000 eps=0.41997 max_N= 6050 min_slack=   +1.7136 OK
+  GEOM slit_h150            mu1=0.0000 h=1.5000 mu2=1.5000 eps=0.18071 max_N= 7220 min_slack=   +2.0366 OK
+  GEOM slit_h199            mu1=0.0000 h=1.9900 mu2=1.9900 eps=0.07203 max_N= 7697 min_slack=   +2.1675 OK
+  GEOM thin_mu05_h01535     mu1=0.5000 h=0.1535 mu2=0.6535 eps=0.67050 max_N= 1324 min_slack=   +0.4051 OK
+  GEOM thin_mu10_h01535     mu1=1.0000 h=0.1535 mu2=1.1535 eps=0.32939 max_N= 1642 min_slack=   +0.4986 OK
+  GEOM worst_kap_corner     mu1=1.5350 h=0.1550 mu2=1.6900 eps=0.12737 max_N= 1859 min_slack=   +0.5618 OK
+  GEOM seam_thin_mu184      mu1=1.8400 h=0.1550 mu2=1.9950 eps=0.07134 max_N= 1915 min_slack=   +0.5784 OK
+  GEOM seam_mid_mu10_h099   mu1=1.0000 h=0.9900 mu2=1.9900 eps=0.07203 max_N= 6621 min_slack=   +1.8736 OK
+  GEOM core_mid_05_05       mu1=0.5000 h=0.5000 mu2=1.0000 eps=0.41997 max_N= 4041 min_slack=   +1.1583 OK
+  GEOM core_mid_08_08       mu1=0.8000 h=0.8000 mu2=1.6000 eps=0.15053 max_N= 5891 min_slack=   +1.6715 OK
+  GEOM core_mid_12_05       mu1=1.2000 h=0.5000 mu2=1.7000 eps=0.12501 max_N= 4668 min_slack=   +1.3359 OK
+  GEOM core_corner_02_02    mu1=0.2000 h=0.2000 mu2=0.4000 eps=0.85564 max_N= 1533 min_slack=   +0.4595 OK
+EXACT_CROSSCHECK_SUMMARY checks=112 violations=0 min_slack=+0.342688 PASS

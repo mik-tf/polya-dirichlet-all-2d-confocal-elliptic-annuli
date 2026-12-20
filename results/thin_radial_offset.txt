@@ -1,0 +1,117 @@
+c0 LemmaA tauA<=0.022807638 (L=4.0 HU=0.18)
+c1 YMIN=427.0 lhs=304.115717 <= (pi/HU)^2=304.617420
+c2 K0^2*sinh(4HU)=425.539157<=427.0 EMAX^2*K0=1.000311872>=1
+c3 d1^3=3.374221 d2^3=1.001917 g1=0.112320 g2=0.495345 <= GMAX=0.4955
+c4 TW_rho=0.256503656 (<1) TW=0.081647649
+c5 DW^3=1331.0 >= 1152.011051
+c6 rho0=0.031250 rpk1=0.011386 rpk2=0.134058 (<1) TA=0.042672093
+family AD done worst=0.399962885 boxes=807 fail=0
+family AS done worst=0.000000000 boxes=807 fail=0
+family WD done worst=0.000000000 boxes=807 fail=0
+family WS done worst=0.000000000 boxes=807 fail=0
+mask=1 AD=0.399962885 AS=0.000000000 WD=0.000000000 WS=0.000000000
+boxes=807 failboxes=0 nfail=0 checks=OK
+tauU<=0.399962885 CERTIFIED for mask
+c0 LemmaA tauA<=0.022807638 (L=4.0 HU=0.18)
+c1 YMIN=427.0 lhs=304.115717 <= (pi/HU)^2=304.617420
+c2 K0^2*sinh(4HU)=425.539157<=427.0 EMAX^2*K0=1.000311872>=1
+c3 d1^3=3.374221 d2^3=1.001917 g1=0.112320 g2=0.495345 <= GMAX=0.4955
+c4 TW_rho=0.256503656 (<1) TW=0.081647649
+c5 DW^3=1331.0 >= 1152.011051
+c6 rho0=0.031250 rpk1=0.011386 rpk2=0.134058 (<1) TA=0.042672093
+family AD done worst=0.000000000 boxes=0 fail=0
+family AS done worst=0.399430264 boxes=50 fail=0
+family WD done worst=0.000000000 boxes=50 fail=0
+family WS done worst=0.000000000 boxes=50 fail=0
+mask=2 AD=0.000000000 AS=0.399430264 WD=0.000000000 WS=0.000000000
+boxes=50 failboxes=0 nfail=0 checks=OK
+tauU<=0.399430264 CERTIFIED for mask
+c0 LemmaA tauA<=0.022807638 (L=4.0 HU=0.18)
+c1 YMIN=427.0 lhs=304.115717 <= (pi/HU)^2=304.617420
+c2 K0^2*sinh(4HU)=425.539157<=427.0 EMAX^2*K0=1.000311872>=1
+c3 d1^3=3.374221 d2^3=1.001917 g1=0.112320 g2=0.495345 <= GMAX=0.4955
+c4 TW_rho=0.256503656 (<1) TW=0.081647649
+c5 DW^3=1331.0 >= 1152.011051
+c6 rho0=0.031250 rpk1=0.011386 rpk2=0.134058 (<1) TA=0.042672093
+family AD done worst=0.000000000 boxes=0 fail=0
+family AS done worst=0.000000000 boxes=0 fail=0
+family WD done worst=0.000000000 boxes=0 fail=0
+family WS done worst=0.395028025 boxes=104 fail=0
+mask=8 AD=0.000000000 AS=0.000000000 WD=0.000000000 WS=0.395028025
+boxes=104 failboxes=0 nfail=0 checks=OK
+tauU<=0.395028025 CERTIFIED for mask
+c0 LemmaA tauA<=0.022807638 (L=4.0 HU=0.18)
+c1 YMIN=427.0 lhs=304.115717 <= (pi/HU)^2=304.617420
+c2 K0^2*sinh(4HU)=425.539157<=427.0 EMAX^2*K0=1.000311872>=1
+c3 d1^3=3.374221 d2^3=1.001917 g1=0.112320 g2=0.495345 <= GMAX=0.4955
+c4 TW_rho=0.256503656 (<1) TW=0.081647649
+c5 DW^3=1331.0 >= 1152.011051
+c6 rho0=0.031250 rpk1=0.011386 rpk2=0.134058 (<1) TA=0.042672093
+family AD done worst=0.000000000 boxes=0 fail=0
+family AS done worst=0.000000000 boxes=0 fail=0
+piece 0 of 5: first range [-11,-8]
+family WD done worst=0.399970748 boxes=1513 fail=0
+family WS done worst=0.000000000 boxes=1513 fail=0
+mask=4 AD=0.000000000 AS=0.000000000 WD=0.399970748 WS=0.000000000
+boxes=1513 failboxes=0 nfail=0 checks=OK
+tauU<=0.399970748 CERTIFIED for mask
+c0 LemmaA tauA<=0.022807638 (L=4.0 HU=0.18)
+c1 YMIN=427.0 lhs=304.115717 <= (pi/HU)^2=304.617420
+c2 K0^2*sinh(4HU)=425.539157<=427.0 EMAX^2*K0=1.000311872>=1
+c3 d1^3=3.374221 d2^3=1.001917 g1=0.112320 g2=0.495345 <= GMAX=0.4955
+c4 TW_rho=0.256503656 (<1) TW=0.081647649
+c5 DW^3=1331.0 >= 1152.011051
+c6 rho0=0.031250 rpk1=0.011386 rpk2=0.134058 (<1) TA=0.042672093
+family AD done worst=0.000000000 boxes=0 fail=0
+family AS done worst=0.000000000 boxes=0 fail=0
+piece 1 of 5: first range [-8,-5]
+family WD done worst=0.399964615 boxes=1106 fail=0
+family WS done worst=0.000000000 boxes=1106 fail=0
+mask=4 AD=0.000000000 AS=0.000000000 WD=0.399964615 WS=0.000000000
+boxes=1106 failboxes=0 nfail=0 checks=OK
+tauU<=0.399964615 CERTIFIED for mask
+c0 LemmaA tauA<=0.022807638 (L=4.0 HU=0.18)
+c1 YMIN=427.0 lhs=304.115717 <= (pi/HU)^2=304.617420
+c2 K0^2*sinh(4HU)=425.539157<=427.0 EMAX^2*K0=1.000311872>=1
+c3 d1^3=3.374221 d2^3=1.001917 g1=0.112320 g2=0.495345 <= GMAX=0.4955
+c4 TW_rho=0.256503656 (<1) TW=0.081647649
+c5 DW^3=1331.0 >= 1152.011051
+c6 rho0=0.031250 rpk1=0.011386 rpk2=0.134058 (<1) TA=0.042672093
+family AD done worst=0.000000000 boxes=0 fail=0
+family AS done worst=0.000000000 boxes=0 fail=0
+piece 2 of 5: first range [-5,-2]
+family WD done worst=0.399789522 boxes=582 fail=0
+family WS done worst=0.000000000 boxes=582 fail=0
+mask=4 AD=0.000000000 AS=0.000000000 WD=0.399789522 WS=0.000000000
+boxes=582 failboxes=0 nfail=0 checks=OK
+tauU<=0.399789522 CERTIFIED for mask
+c0 LemmaA tauA<=0.022807638 (L=4.0 HU=0.18)
+c1 YMIN=427.0 lhs=304.115717 <= (pi/HU)^2=304.617420
+c2 K0^2*sinh(4HU)=425.539157<=427.0 EMAX^2*K0=1.000311872>=1
+c3 d1^3=3.374221 d2^3=1.001917 g1=0.112320 g2=0.495345 <= GMAX=0.4955
+c4 TW_rho=0.256503656 (<1) TW=0.081647649
+c5 DW^3=1331.0 >= 1152.011051
+c6 rho0=0.031250 rpk1=0.011386 rpk2=0.134058 (<1) TA=0.042672093
+family AD done worst=0.000000000 boxes=0 fail=0
+family AS done worst=0.000000000 boxes=0 fail=0
+piece 3 of 5: first range [-2,1]
+family WD done worst=0.399990585 boxes=174 fail=0
+family WS done worst=0.000000000 boxes=174 fail=0
+mask=4 AD=0.000000000 AS=0.000000000 WD=0.399990585 WS=0.000000000
+boxes=174 failboxes=0 nfail=0 checks=OK
+tauU<=0.399990585 CERTIFIED for mask
+c0 LemmaA tauA<=0.022807638 (L=4.0 HU=0.18)
+c1 YMIN=427.0 lhs=304.115717 <= (pi/HU)^2=304.617420
+c2 K0^2*sinh(4HU)=425.539157<=427.0 EMAX^2*K0=1.000311872>=1
+c3 d1^3=3.374221 d2^3=1.001917 g1=0.112320 g2=0.495345 <= GMAX=0.4955
+c4 TW_rho=0.256503656 (<1) TW=0.081647649
+c5 DW^3=1331.0 >= 1152.011051
+c6 rho0=0.031250 rpk1=0.011386 rpk2=0.134058 (<1) TA=0.042672093
+family AD done worst=0.000000000 boxes=0 fail=0
+family AS done worst=0.000000000 boxes=0 fail=0
+piece 4 of 5: first range [1,4]
+family WD done worst=0.399229301 boxes=25 fail=0
+family WS done worst=0.000000000 boxes=25 fail=0
+mask=4 AD=0.000000000 AS=0.000000000 WD=0.399229301 WS=0.000000000
+boxes=25 failboxes=0 nfail=0 checks=OK
+tauU<=0.399229301 CERTIFIED for mask

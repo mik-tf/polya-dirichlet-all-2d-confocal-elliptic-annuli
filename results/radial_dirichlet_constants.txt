@@ -1,0 +1,11 @@
+D1 Ai(6) series=9.947693797585e-06 (ref 9.947694360253e-06) rel err=5.66e-08
+D1 recessive check: Ai(t) by series positive and decreasing on [0,6] (Ai(6)=9.948e-06): ok
+D1 Riccati ratio of recessive solution at turning point R'/R=0.729011133 > 0 (Neumann value 0)
+D1 a1=[2.338107410460,2.338107410460] (ref 2.338107410459767, no zero before: ok) Phi_Ai=2.383446613 > Phi*(Neumann)=1.866350859 ok
+D2 J0=0.011147605 Y0=0.512013777 theta=1.549027685 (at Phi_hi 1.549027685) C_D=3/4-theta/pi=0.256929174 <= CDB=0.2695 ok
+D2 floor Phi_Ai-EPS1=2.353447 (EPS1=0.03): C_D*=3/4-theta(Phi_Ai-EPS1)/pi=0.266655828 <= CDB=0.2695 ok (margin 2.844e-03)
+D2 gain 2(1/2-CDB)=0.4610  CDB-C_D*=2.844e-03  theta<=Phi-pi/4: ok  sensitivity: Phi=a1^{3/2} (no 2/3) gives -0.1273, theta=0 gives 0.7500
+D3 cases=4598 (allowed 968, forbidden Dirichlet 3630) zeros=15683+33839 fails=0
+D3 max(N-Phi_N/pi): allowed=0.106069 (<= 1/4)  forbidden=0.252368 (<= C_D*=0.266656 <= 0.2695)  min(Phi_1-Phi_Ai)=-5.757e-03 (>= -EPS1)
+D3 min(Phi_1-Phi_Ai) by k: 0.5:2.64e-04 1:1.09e-04 2:4.51e-05 3:2.70e-05 5:1.41e-05 8:-1.19e-03 13:-2.68e-03 21:-3.93e-03 34:-4.44e-03 55:-5.64e-03 89:-5.76e-03 144:-5.68e-03
+AUDIT PASS (0)

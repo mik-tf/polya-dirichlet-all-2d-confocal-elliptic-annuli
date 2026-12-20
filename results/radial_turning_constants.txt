@@ -1,0 +1,9 @@
+Q1 x*=[1.986352707430,1.986352707430] (no zero before: ok) Phi*=1.866350859 J0=0.301385023 Y0=0.490956416
+Q1 theta0=1.020238293 (at Phi*_hi 1.020238293)  C_tp=3/4-theta0/pi=0.425248065 <= 0.4253 ok
+Q2 chart A (y<=20, m<=1/3): cells=95935 uncertified=0 max cell UB gamma=0.250000
+Q2 chart B (S<=2.5, w<=1/400): cells=25 uncertified=0 max cell UB gamma=0.226533  (need < 0.25)
+Q3 points=328000 fails=0  max gamma=0.249999 (<= 1/4)  L>=1: min h=0.166668 (>= 1/6)  min step dh=1.05e-11
+Q4 x<=16: fails=0  max x M0^2=0.636310932 < 2/pi=0.636619772  min(phase step - dx)=2.43e-05  min(x-pi/4-phase)=7.80e-03
+Q5 cases=2706 (Dirichlet 492, turning point 2214) zeros=6524+18363 fails=0
+Q5 max(N-Phi_N/pi): Dirichlet=0.106069 (<= 1/4)  turning point=0.414653 (<= C_tp=0.425248)  min(Phi_1-Phi*)=5.531e-03
+AUDIT PASS (0)

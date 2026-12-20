@@ -1,0 +1,8 @@
+name = "polya_confocal_full2d"
+version = "1.0.0"
+defaultTargets = ["PolyaConfocalFull2D"]
+
+[[lean_lib]]
+name = "PolyaConfocalFull2D"
+roots = ["PolyaConfocalFull2D"]
+globs = ["PolyaConfocalFull2D", "PolyaConfocalFull2D.+"]

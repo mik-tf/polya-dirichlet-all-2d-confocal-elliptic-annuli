@@ -1,0 +1,12 @@
+angular_allk_cert ZERO-LIBM TARGET=1.3200
+analytic: small_k0.15<=1.300000 chart0_2/pi>=0.636620 chart1_E<=1.040839 ok=1
+BAND k=[  0.15,  0.50] leaves=     8 worst=1.260422 fail=0
+BAND k=[  0.50,  1.00] leaves=    13 worst=1.222176 fail=0
+BAND k=[  1.00,  2.00] leaves=    40 worst=1.295951 fail=0
+BAND k=[  2.00,  4.00] leaves=   127 worst=1.317926 fail=0
+BAND k=[  4.00,  8.00] leaves=   456 worst=1.319495 fail=0
+BAND k=[  8.00, 16.00] leaves=  1723 worst=1.319357 fail=0
+BAND k=[ 16.00, 32.00] leaves=  6068 worst=1.319881 fail=0
+BAND k=[ 32.00, 64.00] leaves= 21656 worst=1.319996 fail=0
+BAND k=[ 64.00,120.00] leaves= 66223 worst=1.319991 fail=0
+SUMMARY leaves=96314 sturm=193554 worst=1.319996 E_ROT<=1.040839 g_bad=0 fail=0 CERTIFIED

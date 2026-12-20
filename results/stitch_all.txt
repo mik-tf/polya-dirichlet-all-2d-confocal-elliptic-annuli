@@ -1,0 +1,15 @@
+========================================================================
+GLOBAL FULL-2D SEAM STITCHER (ZERO-LIBM OUTWARD INTERVALS)
+========================================================================
+STITCH loaded circ_bands=6 conf_tiles=294
+  CIRC_MERGED [240.0, 400.0] min_M=0.227523 4*min_M=0.910092
+  CIRC_MERGED [400.0, 600.0] min_M=0.243917 4*min_M=0.975668
+  CIRC_MERGED [600.0, 1000.0] min_M=0.250131 4*min_M=1.000524
+  CIRC_MERGED [1000.0, 1350.0] min_M=0.309406 4*min_M=1.237624
+  CIRC_MERGED [1350.0, 2200.0] min_M=0.108972 4*min_M=0.435888
+  CIRC_MERGED [2200.0, 3300.0] min_M=0.113252 4*min_M=0.453008
+STITCH_SUMMARY total_leaves=1996 ge2_leaves=1622 strad_leaves=52 closed=1674 fail=0 g_bad=0 max_circ_ratio=0.813093 area_ge2=13.0906 area_strad=0.7352 area_core=1.3639 CERTIFIED
+SEAM_CHECK mu2=2.00 sech2=[0.07065082,0.07065082] core_min=0.070600 outer_max=0.07080 OK
+SEAM_CHECK tip=0.15350 sech2=[0.97680299,0.97680299] core_max=0.976820 OK
+TILING_CHECK h=[0.15350,5.25000] krem_seeds=829/829 full_closed_seeds=829/829
+GLOBAL_2D_STITCH core_tiles=3672 core_leaves=721/721 max_core_kap=655.94 core_area=1.8681 UNCOVERED_AREA=0.000000 NFAIL=0 G_BAD=0 COMPLETE_2D_CLOSURE=TRUE CERTIFIED

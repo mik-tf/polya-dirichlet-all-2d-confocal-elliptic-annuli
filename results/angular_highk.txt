@@ -1,0 +1,5 @@
+checks: a1=1.000283 a2=0.636620 chart1_E=1.040839 lmax_chk=1.082709 r_chk=1.014874 margin=7.0922 ok=1
+Chart 2 (Weber [-16,+6]): worst=1.319808 boxes=323 fail=0
+Chart 3 (Well [0.63,16]): worst=1.317764 boxes=44 fail=0
+Chart 4 (Airy bulk):      worst=1.235794 boxes=2 fail=0
+SUMMARY E_ANG<=1.319808 (C1=1.040839 C2=1.319808 C3=1.317764 C4=1.235794) nfail=0 CERTIFIED
