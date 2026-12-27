@@ -1,0 +1,4 @@
+AUDIT outer_halfplane_cert -O0: FMA=0 hwsqrt=0 x87=0 libm=0
+AUDIT outer_halfplane_cert -O2: FMA=0 hwsqrt=0 x87=0 libm=0
+AUDIT outer_low_h_cert -O0: FMA=0 hwsqrt=0 x87=0 libm=0
+AUDIT outer_low_h_cert -O2: FMA=0 hwsqrt=0 x87=0 libm=0

@@ -1,6 +1,6 @@
 {
   "schema": "polya-confocal-full2d-manifest/1",
-  "date": "2026-12-20",
+  "date": "2026-12-27",
   "compiler": "gcc 13.3.0 (x86_64 Linux)",
   "flags": "-std=c99 -Wall -ffp-contract=off -frounding-math -fno-fast-math -mno-fma",
   "fma": 0,
@@ -40,14 +40,14 @@
     {
       "path": "code/outer_low_h_cert.c",
       "role": "Large-mu_1 M_out(h) on h in [0.03125, 0.25]",
-      "sha256": "528490c23b4f9fa3895769976e7fd9df9a5d7d64ee663cd8e30cb4f3ac73fff6",
-      "bytes": 37897
+      "sha256": "271c90632e5ae87443e2f5dcbdd46edccc6e087a9dc25f7a28bb283d1c4a6e29",
+      "bytes": 39172
     },
     {
       "path": "code/outer_halfplane_cert.c",
       "role": "Thick half-plane H_out=5.25 and M_out on [0.25,5.25)",
-      "sha256": "74f6c09167ec1e7d13f23078e9f863841e592780dfd7964010e7ec8441b2f11c",
-      "bytes": 37654
+      "sha256": "9d59250a7b89c9f2cfc45297384a0226cf1511ee9e55573d27577ee221b10bd0",
+      "bytes": 37720
     },
     {
       "path": "code/angular_highk_cert.c",
@@ -106,8 +106,8 @@
     {
       "path": "results/binary_audit.txt",
       "role": "Certified -O0 == -O2 transcript",
-      "sha256": "0669a16e807284198254f0c11d7869c679310e56d5b4dcb69ecd2d48f550120e",
-      "bytes": 5354
+      "sha256": "757d7d8d78183b0f8abcf66059a6b3635360ec124fb25c1ab2e0126142c5ac50",
+      "bytes": 5563
     },
     {
       "path": "results/core_ktail.txt",
@@ -154,8 +154,8 @@
     {
       "path": "results/outer_halfplane_fronts.txt",
       "role": "Certified -O0 == -O2 transcript",
-      "sha256": "66383127c9092df6e88fdf9ccd772edb60c434bd76ba5c74009b711e3bbe0d6a",
-      "bytes": 12092
+      "sha256": "9962f2fe58235308822a9cd5c82b14fb79bf066428504e5f8c8a26157686367a",
+      "bytes": 11221
     },
     {
       "path": "results/outer_halfplane_hout.txt",
@@ -166,8 +166,8 @@
     {
       "path": "results/outer_low_h_fronts.txt",
       "role": "Certified -O0 == -O2 transcript",
-      "sha256": "46c92b87f25e2210681908627d19b7530fe02c7fd9d22efbe86b9a800a4088be",
-      "bytes": 3965
+      "sha256": "2aabffc987f4e65b9d7b6af6010c7d5106a5cefabfdbed91308e103289bfb437",
+      "bytes": 3347
     },
     {
       "path": "results/radial_dirichlet_constants.txt",
@@ -228,6 +228,36 @@
       "role": "Exact rational seam-cover and algebraic identity transcript",
       "sha256": "570c805fed2a7c76348b5bfffc802ab6376c872391c260ae07130f9d2271129d",
       "bytes": 1397
+    },
+    {
+      "path": "results/outer_halfplane_blocks.txt",
+      "role": "Self-contained P_0..P_4 base outer count blocks (2,328 blocks, -O0 == -O2 == UBSan)",
+      "sha256": "23c7fa76b52bdd3d96eadef2b834443e03bbf1107ede5b1c345654b93ce833b7",
+      "bytes": 78460
+    },
+    {
+      "path": "results/outer_low_h_strip_blocks.txt",
+      "role": "Low-h S_0..S_6 strip count blocks (5,888 blocks, -O0 == -O2 == UBSan)",
+      "sha256": "de98ccf15ebd3ccb61d7e32eeef27bc385726b1df18fd0dfa3bd208daf8103bb",
+      "bytes": 199419
+    },
+    {
+      "path": "results/outer_low_h_blocks.txt",
+      "role": "Complete self-contained outer low-h count blocks (8,216 blocks, P_0..P_4 + S_0..S_6)",
+      "sha256": "5c9def36800a3d442f6c36590621bc9078b18494407170e8611411643caaa41b",
+      "bytes": 277879
+    },
+    {
+      "path": "results/binary_audit_outer.txt",
+      "role": "Round-3 outer binary audit (FMA=0, hwsqrt=0, x87=0, libm=0)",
+      "sha256": "d8361a87835886ae99f8f973e1534c24e0d6606bece3ae63163db92e143673f0",
+      "bytes": 232
+    },
+    {
+      "path": "results/outer_r3_parity.log",
+      "role": "Round-3 exhaustive outer parity & join verification log (-O0 == -O2 == UBSan)",
+      "sha256": "b05dd529f6e79fafe5823b27a8d281878718fdde50c9ac7d0030504b8de82140",
+      "bytes": 2124
     }
   ]
 }

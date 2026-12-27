@@ -488,7 +488,7 @@ static int vcell_strip(int i,I del,double rlo,double rhi,int nsp){
 static const double H_BND[NSTRIP]={1.75, 1.25, 0.75, 0.50, 0.25};
 static const int NB_S[NSTRIP]={224, 352, 504, 608, 640};
 static const double DT_S[NSTRIP]={1.0e-4, 8.0e-5, 5.5e-5, 3.0e-5, 1.6e-5};
-static const double KW_S[NSTRIP]={0.5, 0.5, 0.5, 0.5, 0.5};
+static const double KW_S[NSTRIP]={0.5, 0.5, 0.5, 0.5, 1.0};
 static double G_DT = 1.0e-4;
 #define DT G_DT
 #ifndef KDEP
@@ -728,7 +728,7 @@ static const int M16_TGT[NROWS] = {
     22,  20,  18,  16,  14,  12,  10,   8,   5,   3,
      0
 };
-static void fronts(int i0,int i1){ int idx;
+static int fronts(int i0,int i1){ int idx,nfail_r=0;
  vtable();
  if(i0==0){
   printf("VTABLE cells=%d kappa in [%.0f,%.6g] V(1e3)<=%.4g V(1e5)<=%.6g V2(1e3)<=%.4g V2(1e5)<=%.6g\n",
@@ -736,9 +736,11 @@ static void fronts(int i0,int i1){ int idx;
  for(idx=i0;idx<i1&&idx<NROWS;idx++){
   double Hj=H_TGT[idx]; int m16=M16_TGT[idx];
   int ok=try_row_hj(Hj,m16,1);
+  if(!ok) nfail_r++;
   printf("FRONT2 Hj=%.6g M_out<=%.6g %s\n",Hj,m16/16.0,ok?"CERTIFIED":"FAIL"); fflush(stdout);
  }
  printf("RESULT FRONT2 rows [%d,%d) done\n",i0,i1);
+ return nfail_r;
 }
 static void hout_scan(void){ int k;
  vtable();
@@ -759,16 +761,16 @@ int main(int argc,char**argv){ uint64_t b=0x7ff0000000000000ULL; int i,k,s; doub
    p=up(p*a2,1); J=up(J+up(p/dn(40002.0*40001.0*dn(1.0-a2,1),1),1),1); G_JA=J; }
  printf("ZERO-LIBM build  LN2=[%.17g,%.17g]  ETA=%.4g J<=%.6f HVNKL=%d\n",LN2.lo,LN2.hi,ETA,G_JA,HVNKL);
  if(argc>4&&argv[1][0]=='C'){ int st=atoi(argv[2]), b0=atoi(argv[3]), b1=atoi(argv[4]);
-  count_blocks_strip(st,b0,b1); return 0; }
+  count_blocks_strip(st,b0,b1); return g_bad?1:0; }
  if(argc>1&&(argv[1][0]=='F'||argv[1][0]=='H')){
   count_init(); read_blocks();
   if(argv[1][0]=='H'){ hout_scan(); return 0; }
-  { int i0=0,i1=NROWS; if(argc>3){ i0=atoi(argv[2]); i1=atoi(argv[3]); }
+  { int i0=0,i1=NROWS,nf; if(argc>3){ i0=atoi(argv[2]); i1=atoi(argv[3]); }
     if(i0==0){
      for(s=0;s<NSTRIP;s++){ double mns=INF_; for(i=0;i<NB_S[s];i++) if(BD_SOK[s][i]&&BD_S[s][i]<mns) mns=BD_S[s][i];
       printf("COUNT P_%d (Hj>=%.2f) blocks=%d/%d (kappa in [0,%.0f]) minD=%.4e\n",s,H_BND[s],NB_S_READ[s],NB_S[s],NB_S[s]*BW,mns); }
     }
-    fronts(i0,i1); return 0; }
+    nf=fronts(i0,i1); return nf?1:0; }
  }
  printf("usage: C strip b0 b1 | F [i0 i1] < blocks | H < blocks\n"); return 1;
 }

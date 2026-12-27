@@ -1,0 +1,47 @@
+AUDIT outer_halfplane_cert -O0: FMA=0 hwsqrt=0 x87=0 libm=0
+AUDIT outer_halfplane_cert -O2: FMA=0 hwsqrt=0 x87=0 libm=0
+AUDIT outer_low_h_cert -O0: FMA=0 hwsqrt=0 x87=0 libm=0
+AUDIT outer_low_h_cert -O2: FMA=0 hwsqrt=0 x87=0 libm=0
+=== Parity check: -O0 == -O2 == UBSan and OHP C == OLH B (b=0..3 and top block) ===
+BLOCK_PARITY_PASS (-O0 == -O2 == UBSan, OHP==OLH on all P_0..P_4 & S_0..S_6 boundary/top blocks) in 302.7s
+Launching 334 block chunks across 4 workers (nice -n 19, checkpointed)...
+  progress: 10/334 chunks (663.3s)
+  progress: 20/334 chunks (1070.0s)
+  progress: 30/334 chunks (1430.6s)
+  progress: 40/334 chunks (1868.5s)
+  progress: 50/334 chunks (2189.5s)
+  progress: 60/334 chunks (2384.9s)
+  progress: 70/334 chunks (2588.1s)
+  progress: 80/334 chunks (2764.8s)
+  progress: 90/334 chunks (3023.1s)
+  progress: 100/334 chunks (3126.0s)
+  progress: 110/334 chunks (3250.3s)
+  progress: 120/334 chunks (3347.9s)
+  progress: 130/334 chunks (3432.8s)
+  progress: 140/334 chunks (3515.8s)
+  progress: 150/334 chunks (3585.9s)
+  progress: 160/334 chunks (3621.1s)
+  progress: 170/334 chunks (3679.0s)
+  progress: 180/334 chunks (3725.3s)
+  progress: 190/334 chunks (3776.9s)
+  progress: 200/334 chunks (3837.4s)
+  progress: 210/334 chunks (3870.3s)
+  progress: 220/334 chunks (3903.3s)
+  progress: 230/334 chunks (3933.7s)
+  progress: 240/334 chunks (3953.2s)
+  progress: 250/334 chunks (3968.1s)
+  progress: 260/334 chunks (3985.7s)
+  progress: 270/334 chunks (3995.0s)
+  progress: 280/334 chunks (4002.5s)
+  progress: 290/334 chunks (4008.1s)
+  progress: 300/334 chunks (4011.2s)
+  progress: 310/334 chunks (4013.2s)
+  progress: 320/334 chunks (4014.3s)
+  progress: 330/334 chunks (4014.7s)
+  progress: 334/334 chunks (4014.7s)
+BLOCKS_DONE: OHP=2328 STR=5888 OLH=8216 in 4014.7s
+=== Running OHP H, OHP F, OLH F at -O0, -O2, UBSan ===
+JOIN_PASS outer_halfplane_hout.txt (-O0 == -O2 == UBSan, bytes=1744) in 4198.8s
+JOIN_PASS outer_halfplane_fronts.txt (-O0 == -O2 == UBSan, bytes=11221) in 7894.0s
+JOIN_PASS outer_low_h_fronts.txt (-O0 == -O2 == UBSan, bytes=3347) in 16476.6s
+ALL_P31_OUTER_DONE in 16476.6s

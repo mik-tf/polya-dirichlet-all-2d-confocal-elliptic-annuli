@@ -21,14 +21,16 @@
           whenever it already proves the cell.
    (26.3) per-strip partition lemma (per-strip Vaaler + count partition):
           For row Hj = (j+1)/32 (j = 0..7, Hj = 0.03125 .. 0.25), partition [0, eexp(-2*Hj).hi] into
-          S_base = [0, R2[0]] (inherited from base strip certificate, b = 0..719, kappa in [2.25, 11520])
-          plus narrow strips S_s = [R2[s], R2[s+1]] (R2[k] = eexp(-2*(0.25 - k/32)).hi, s = 0..6-j).
-          Each strip S_s is covered independently by count blocks on [2.25, Kv_s] and vcell_strip on [Kv_s, kt]
-          for rho in [fsqdn(R2[s]), fsqup(R2[s+1])]. Their union covers [2.25, kt] x [0, e^{-2*Hj}] with zero gaps.
+          5 touching base sub-strips P_0..P_4 partitioning [0, R2[0]] = [0, eexp(-0.5).hi]
+          (certified directly by mode B, matching outer_halfplane_cert's exact P_0..P_4 partition, 2328 blocks)
+          plus 7 narrow strips S_s = [R2[s], R2[s+1]] (R2[k] = eexp(-2*(0.25 - k/32)).hi, s = 0..6-j, 5888 blocks).
+          Every strip P_0..P_4 and S_0..S_6 is covered independently in absolute normalized excess D_abs = (T_0 - C)/(ka^2/4)
+          by count blocks on [2.25, Kv] and vcell_strip on [Kv, kt]. Their union covers [2.25, kt] x [0, e^{-2*Hj}] with zero gaps.
 
    Zero libm: every transcendental value is an outward-rounded interval built from + - * / with directed rounding.
    Build:  gcc -std=c99 -O0 -ffp-contract=off -frounding-math -fno-fast-math -mno-fma cert.c (no -lm; repeat -O2)
-   Run:    ./c C s b0 b1      count blocks [b0, b1) for strip s (0..6)
+   Run:    ./c B p b0 b1      base sub-strip count blocks [b0, b1) for P_p (p = 0..4, covering [0, e^{-0.5}])
+           ./c C s b0 b1      low-h count blocks [b0, b1) for strip S_s (s = 0..6, covering [e^{-0.5}, e^{-0.0625}])
            ./c F j0 j1 < blks front rows j in [j0, j1) (Hj = (j+1)/32, j = 0..7)
    Recipe: build_and_verify.sh. */
 #include <stdio.h>
@@ -427,17 +429,20 @@ static int vcell_strip(int i,I del,double rlo,double rhi,int nsp){
 #define KC0 0.0
 #define KWL 0.015625
 #define BW 16.0
-#define NB23 661
-#define NB24 854
-#define NB25 720               /* base-strip base strip [0, eexp(-2*0.25).hi]: b = 0..719, kappa <= 11520 */
-#define NSTRIP 7               /* 7 new strips covering [eexp(-2*0.25).hi, eexp(-2*0.03125).hi] */
+#define NBASE 5                /* 5 touching base sub-strips P_0..P_4 covering [0, eexp(-0.5).hi] (2328 blocks) */
+#define NBBASEMAX 700
+#define NSTRIP 7               /* 7 strips covering [eexp(-2*0.25).hi, eexp(-2*0.03125).hi] (5888 blocks) */
 #define NROWS 8                /* Hj = (j+1)/32 for j = 0..7: 0.03125, 0.0625, ..., 0.25 */
 #define NBMAX 1500
+static const double H_BASE[NBASE]={1.75, 1.25, 0.75, 0.50, 0.25};
+static const int NB_B[NBASE]={224, 352, 504, 608, 640};
+static const double DT_B[NBASE]={1.0e-4, 8.0e-5, 5.5e-5, 3.0e-5, 1.6e-5};
+static const double KW_B[NBASE]={0.5, 0.5, 0.5, 0.5, 1.0};
 static const int NB_S[NSTRIP]={600, 628, 680, 740, 832, 996, 1412};
 static const double KW_S[NSTRIP]={2.0, 2.0, 2.0, 2.0, 4.0, 4.0, 8.0};
-#ifndef DT
-#define DT 2e-6
-#endif
+static double G_DT = 2e-6;
+#undef DT
+#define DT G_DT
 #ifndef KDEP
 #define KDEP 6
 #endif
@@ -484,12 +489,16 @@ static void phi_init(void){ int j;
  INV_PI_HI=fu1(1.0/PI.lo);
  for(j=0;j<MPHI;j++){ double u=j*INV_MPHI, a=facos_hi(u), s=fsqdn(fd1(1.0-fu1(u*u)));
   ACOS_HI[j]=a; PHI_LO[j]=fd1(s-fu1(u*a)); } }
+static double R2B_BASE[NBASE+1]; /* R2B_BASE[0]=0, R2B_BASE[p+1]=eexp(-2*H_BASE[p]).hi; R2B_BASE[5]==R2B[0] */
+static double RLO_B[NBASE], RHI_B[NBASE];
 static double R2B[NSTRIP+1];   /* R2B[k] = eexp(-2*(0.25 - k/32)).hi for k = 0..7 */
-static double RLO_S[NSTRIP], RHI_S[NSTRIP], RHI_BASE;
+static double RLO_S[NSTRIP], RHI_S[NSTRIP];
 static void count_init(void){ int k;
  asin_init(); phi_init();
+ R2B_BASE[0]=0.0;
+ for(k=0;k<NBASE;k++) R2B_BASE[k+1]=eexp(-2.0*H_BASE[k]).hi;
+ for(k=0;k<NBASE;k++){ RLO_B[k]=(k==0)?0.0:fsqdn(R2B_BASE[k]); RHI_B[k]=fsqup(R2B_BASE[k+1]); }
  for(k=0;k<=NSTRIP;k++) R2B[k]=eexp(-2.0*(0.25-k/32.0)).hi;
- RHI_BASE=fsqup(R2B[0]);
  for(k=0;k<NSTRIP;k++){ RLO_S[k]=fsqdn(R2B[k]); RHI_S[k]=fsqup(R2B[k+1]); }
 }
 static double NM_[MMX], F1_[MMX], CURKB=-1, C0CUR, MN_CUR;
@@ -537,9 +546,23 @@ static void kcell_strip(double ka,double kb,double ra2,double r2hi,int dep){
   D=(T0>=C)?fd1(fd1(T0-C)/fu1(fu1(ka*ka)*0.25)):-1.0;
   if(D<MN_CUR) MN_CUR=D;
   CELLS++; ra2=rb2; } }
+static void count_blocks_base(int p,int b0,int b1){ int b,i;
+ double r2lo, r2hi, kw;
+ if(p<0||p>=NBASE){ fprintf(stderr,"bad base strip %d\n",p); exit(1); }
+ G_DT=DT_B[p];
+ count_init(); g_bad=0; CELLS=0; EVALS=0; SPLITS=0;
+ r2lo=R2B_BASE[p]; r2hi=R2B_BASE[p+1]; kw=KW_B[p];
+ for(b=b0;b<b1&&b<NB_B[p];b++){ double k0=KC0+b*BW;
+  MN_CUR=INF_;
+  if(b==0){ for(i=0;;i++){ double ka=KL0+i*KWL; if(!(ka<BW)) break; kcell_strip(ka,ka+KWL,r2lo,r2hi,0); } }
+  else { double ka=k0, k1=k0+BW, w=(b<16)?0.5:kw;
+   while(ka<k1){ double kb=fmin_(k1,ka+w); kcell_strip(ka,kb,r2lo,r2hi,0); ka=kb; } }
+  printf("BLK %d %d %d %a\n",p,b,g_bad?0:1,MN_CUR); fflush(stdout); }
+ printf("CSUM strip=P_%d blocks=[%d,%d) cells=%ld evals=%ld splits=%ld g_bad=%d\n",p,b0,b1,CELLS,EVALS,SPLITS,g_bad); }
 static void count_blocks_strip(int s,int b0,int b1){ int b,i;
  double r2lo, r2hi, kw;
  if(s<0||s>=NSTRIP){ fprintf(stderr,"bad strip %d\n",s); exit(1); }
+ G_DT=2e-6;
  count_init(); g_bad=0; CELLS=0; EVALS=0; SPLITS=0;
  r2lo=R2B[s]; r2hi=R2B[s+1]; kw=KW_S[s];
  for(b=b0;b<b1&&b<NB_S[s];b++){ double k0=KC0+b*BW;
@@ -550,44 +573,26 @@ static void count_blocks_strip(int s,int b0,int b1){ int b,i;
   printf("STR %d %d %d %a\n",s,b,g_bad?0:1,MN_CUR); fflush(stdout); }
  printf("CSUM strip=%d blocks=[%d,%d) cells=%ld evals=%ld splits=%ld g_bad=%d\n",s,b0,b1,CELLS,EVALS,SPLITS,g_bad); }
 
-/* Storage for base strip (base strip certificate) and 7 new strips */
-static double BD23[NB23]; static int BD23OK[NB23];
-static double BD24[NB24]; static int BD24OK[NB24];
-static double BD25[NB25]; static int BD25OK[NB25];
-static double BD_BASE[NB25]; static int BD_BASEOK[NB25];
+/* Storage for 5 base sub-strips P_0..P_4 covering [0, e^{-0.5}] and 7 low-h strips S_0..S_6 */
+static double BD_B[NBASE][NBBASEMAX]; static int BD_BOK[NBASE][NBBASEMAX];
 static double BD_S[NSTRIP][NBMAX]; static int BD_SOK[NSTRIP][NBMAX];
-static int NB_BASE_READ, NB_S_READ[NSTRIP];
+static int NB_B_READ[NBASE], NB_S_READ[NSTRIP];
 static void read_blocks(void){ int s,b,ok; char tag[16];
- for(b=0;b<NB23;b++) BD23OK[b]=0;
- for(b=0;b<NB24;b++) BD24OK[b]=0;
- for(b=0;b<NB25;b++){ BD25OK[b]=0; BD_BASEOK[b]=0; }
+ for(s=0;s<NBASE;s++){ NB_B_READ[s]=0; for(b=0;b<NBBASEMAX;b++) BD_BOK[s][b]=0; }
  for(s=0;s<NSTRIP;s++){ NB_S_READ[s]=0; for(b=0;b<NBMAX;b++) BD_SOK[s][b]=0; }
  while(scanf("%15s",tag)==1){
-  if(tag[0]=='B'&&tag[1]=='2'&&tag[2]=='3'){ double v;
-   if(scanf("%d %d %la",&b,&ok,&v)!=3) break;
-   if(b>=0&&b<NB23&&ok==1&&!BD23OK[b]){ BD23[b]=v; BD23OK[b]=1; } }
-  else if(tag[0]=='B'&&tag[1]=='2'&&tag[2]=='4'){ double v;
-   if(scanf("%d %d %la",&b,&ok,&v)!=3) break;
-   if(b>=0&&b<NB24&&ok==1&&!BD24OK[b]){ BD24[b]=v; BD24OK[b]=1; } }
-  else if(tag[0]=='B'&&tag[1]=='2'&&tag[2]=='5'){ double v;
-   if(scanf("%d %d %la",&b,&ok,&v)!=3) break;
-   if(b>=0&&b<NB25&&ok==1&&!BD25OK[b]){ BD25[b]=v; BD25OK[b]=1; } }
-  else if(tag[0]=='S'&&tag[1]=='T'&&tag[2]=='R'){ double v;
+  if(strcmp(tag,"BLK")==0){ double v;
+   if(scanf("%d %d %d %la",&s,&b,&ok,&v)!=4) break;
+   if(s>=0&&s<NBASE&&b>=0&&b<NB_B[s]&&ok==1&&!BD_BOK[s][b]){ BD_B[s][b]=v; BD_BOK[s][b]=1; NB_B_READ[s]++; } }
+  else if(strcmp(tag,"STR")==0){ double v;
    if(scanf("%d %d %d %la",&s,&b,&ok,&v)!=4) break;
    if(s>=0&&s<NSTRIP&&b>=0&&b<NB_S[s]&&ok==1&&!BD_SOK[s][b]){ BD_S[s][b]=v; BD_SOK[s][b]=1; NB_S_READ[s]++; } }
   else { int c; while((c=getchar())!='\n'&&c!=EOF); } }
- NB_BASE_READ=0;
- for(b=0;b<NB25;b++){
-  if(BD25OK[b] && BD24OK[b] && (b>=NB23 || BD23OK[b])){
-   double d=BD25[b];
-   if(BD24[b]<d) d=BD24[b];
-   if(b<NB23 && BD23[b]<d) d=BD23[b];
-   BD_BASE[b]=d; BD_BASEOK[b]=1; NB_BASE_READ++; } }
 }
-static double count_cover_base(double Kd,double Kv){ int b; double mn=INF_;
- if(Kd<KC0 || Kv>KC0+NB25*BW) return -1;
- for(b=0;b<NB25;b++){ double lo=KC0+b*BW, hi=lo+BW;
-  if(hi>Kd && lo<Kv){ if(!BD_BASEOK[b]) return -1; if(BD_BASE[b]<mn) mn=BD_BASE[b]; } }
+static double count_cover_base_strip(int p,double Kd,double Kv){ int b; double mn=INF_;
+ if(p<0||p>=NBASE||Kd<KC0||Kv>KC0+NB_B[p]*BW) return -1;
+ for(b=0;b<NB_B[p];b++){ double lo=KC0+b*BW, hi=lo+BW;
+  if(hi>Kd && lo<Kv){ if(!BD_BOK[p][b]) return -1; if(BD_B[p][b]<mn) mn=BD_B[p][b]; } }
  return mn; }
 static double count_cover_strip(int s,double Kd,double Kv){ int b; double mn=INF_;
  if(s<0||s>=NSTRIP||Kd<KC0||Kv>KC0+NB_S[s]*BW) return -1;
@@ -614,35 +619,34 @@ static int row_j(int jrow,double M,double kt,int verbose){
   if(kt<=Kd){ maxKv=Kd; minCD=INF_; }
   else if(kt<=KG[0]){ maxKv=kt; /* check count cover on all needed strips */
    if(!G_NOCOV){
-    double d0=count_cover_base(Kd,kt); if(!(d0>=0 && del.hi<=d0)) ok=0; else if(d0<minCD) minCD=d0;
+    for(s=0;ok&&s<NBASE;s++){ double d0=count_cover_base_strip(s,Kd,kt); if(!(d0>=0 && del.hi<=d0)) ok=0; else if(d0<minCD) minCD=d0; }
     for(s=0;ok&&s<nneed;s++){ double ds=count_cover_strip(s,Kd,kt); if(!(ds>=0 && del.hi<=ds)) ok=0; else if(ds<minCD) minCD=ds; }
    } else minCD=-1;
   } else {
    for(ihi=0;ihi<ng && KG[ihi+1]<kt;ihi++);
    if(ihi>=ng) ok=0;
-   /* Quick reject: if del.hi exceeds block 0 D on base strip, no stitch is possible */
-   if(ok && !G_NOCOV && (!BD_BASEOK[0] || del.hi>BD_BASE[0])) ok=0;
-   /* Check S_base: [0, RHI_BASE] */
-   if(ok){
+   /* Check all 5 base sub-strips P_0..P_4 partitioning [0, e^{-0.5}] */
+   for(s=0;ok&&s<NBASE;s++){
+    int nsp=(s==0)?4:8;
     ilo=ihi+1;
-    for(i=ihi;i>=0;i--){ if(vcell_strip(i,del,0.0,RHI_BASE,16)) ilo=i; else break; }
-    double Kv=(ilo==ihi+1)?kt:KG[ilo];
-    if(Kv>maxKv) maxKv=Kv;
-    if(!G_NOCOV && Kv>Kd){
-     double d0=count_cover_base(Kd,Kv);
-     if(!(d0>=0 && del.hi<=d0)) ok=0; else if(d0<minCD) minCD=d0;
-    } else if(G_NOCOV) minCD=-1;
+    for(i=ihi;i>=0;i--){ if(vcell_strip(i,del,RLO_B[s],RHI_B[s],nsp)) ilo=i; else break; }
+    { double Kv=(ilo==ihi+1)?kt:KG[ilo];
+      if(Kv>maxKv) maxKv=Kv;
+      if(!G_NOCOV && Kv>Kd){
+       double d0=count_cover_base_strip(s,Kd,Kv);
+       if(!(d0>=0 && del.hi<=d0)) ok=0; else if(d0<minCD) minCD=d0;
+      } else if(G_NOCOV) minCD=-1; }
    }
-   /* Check each new strip S_s (s = 0..nneed-1) */
+   /* Check each low-h strip S_s (s = 0..nneed-1) partitioning [e^{-0.5}, e^{-2*Hj}] */
    for(s=0;ok&&s<nneed;s++){
     ilo=ihi+1;
     for(i=ihi;i>=0;i--){ if(vcell_strip(i,del,RLO_S[s],RHI_S[s],4)) ilo=i; else break; }
-    double Kv=(ilo==ihi+1)?kt:KG[ilo];
-    if(Kv>maxKv) maxKv=Kv;
-    if(!G_NOCOV && Kv>Kd){
-     double ds=count_cover_strip(s,Kd,Kv);
-     if(!(ds>=0 && del.hi<=ds)) ok=0; else if(ds<minCD) minCD=ds;
-    } else if(G_NOCOV) minCD=-1;
+    { double Kv=(ilo==ihi+1)?kt:KG[ilo];
+      if(Kv>maxKv) maxKv=Kv;
+      if(!G_NOCOV && Kv>Kd){
+       double ds=count_cover_strip(s,Kd,Kv);
+       if(!(ds>=0 && del.hi<=ds)) ok=0; else if(ds<minCD) minCD=ds;
+      } else if(G_NOCOV) minCD=-1; }
    }
   }
  }
@@ -689,7 +693,7 @@ static int try_row_j(int jrow,int m,int verbose){ double Hj=(jrow+1)/32.0, M=m/1
  ok=row_j(jrow,M,kt,verbose);
  if(verbose) printf("TAILCUT Hj=%.6g M=%.6g Yb<=%.4e fa=%.4g fb=%.4g ycells=%d kappa_tail=%.6g\n",Hj,M,BESTYB,FA[0],FB[0],NYC,kt);
  return ok; }
-static void fronts(int j0,int j1){ int j,c,lo,hi,mid,found;
+static int fronts(int j0,int j1){ int j,c,lo,hi,mid,found,ngap=0;
  static const int MC[]={16,32,48,64,96,112,128,160,192};
  int nmc=(int)(sizeof(MC)/sizeof(MC[0]));
  vtable();
@@ -698,12 +702,13 @@ static void fronts(int j0,int j1){ int j,c,lo,hi,mid,found;
   printf("RESULT FRONT1 thick half-plane certified separately by outer_halfplane_cert\n"); }
  for(j=j0;j<j1&&j<NROWS;j++){ double Hj=(j+1)/32.0; found=0;
   for(c=0;c<nmc;c++){ if(try_row_j(j,MC[c],0)){ found=1; break; } }
-  if(!found){ try_row_j(j,MC[nmc-1],1); printf("FRONT2 Hj=%.6g no stitched M<=%.6g\n",Hj,MC[nmc-1]/16.0); fflush(stdout); continue; }
+  if(!found){ try_row_j(j,MC[nmc-1],1); printf("FRONT2 Hj=%.6g no stitched M<=%.6g\n",Hj,MC[nmc-1]/16.0); fflush(stdout); ngap++; continue; }
   hi=MC[c]; lo=c>0?MC[c-1]:0;
   while(hi-lo>1){ mid=(lo+hi)/2; if(try_row_j(j,mid,0)) hi=mid; else lo=mid; }
   try_row_j(j,hi,1);
   printf("FRONT2 Hj=%.6g M_out<=%.6g\n",Hj,hi/16.0); fflush(stdout); }
  printf("RESULT FRONT2 rows [%d,%d) done\n",j0,j1);
+ return ngap;
 }
 int main(int argc,char**argv){ uint64_t b=0x7ff0000000000000ULL; int i,k,s; double p2=1;
  memcpy(&INF_,&b,8);
@@ -716,19 +721,21 @@ int main(int argc,char**argv){ uint64_t b=0x7ff0000000000000ULL; int i,k,s; doub
    for(kq=1;kq<=20000;kq++){ p=up(p*a2,1); J=up(J+up(p/((2.0*kq)*(2.0*kq-1)),1),1); }
    p=up(p*a2,1); J=up(J+up(p/dn(40002.0*40001.0*dn(1.0-a2,1),1),1),1); G_JA=J; }
  printf("ZERO-LIBM build  LN2=[%.17g,%.17g]  delta_r=%.4f  ETA=%.4g J<=%.6f\n",LN2.lo,LN2.hi,DELTA_R,ETA,G_JA);
+ if(argc>4&&argv[1][0]=='B'){ int bp=atoi(argv[2]), b0=atoi(argv[3]), b1=atoi(argv[4]);
+  count_blocks_base(bp,b0,b1); return g_bad?1:0; }
  if(argc>4&&argv[1][0]=='C'){ int st=atoi(argv[2]), b0=atoi(argv[3]), b1=atoi(argv[4]);
-  count_blocks_strip(st,b0,b1); return 0; }
- if(argc>1&&(argv[1][0]=='F'||argv[1][0]=='T')){ int j0=0,j1=NROWS;
+  count_blocks_strip(st,b0,b1); return g_bad?1:0; }
+ if(argc>1&&(argv[1][0]=='F'||argv[1][0]=='T')){ int j0=0,j1=NROWS,ngap;
   if(argc>3){ j0=atoi(argv[2]); j1=atoi(argv[3]); }
   count_init();
   if(argv[1][0]=='T'){ vtable(); G_NOCOV=1; try_row_j(j0,j1,1); return 0; }
   read_blocks();
   if(j0==0){
-   double mn=INF_; for(i=0;i<NB25;i++) if(BD_BASEOK[i]&&BD_BASE[i]<mn) mn=BD_BASE[i];
-   printf("COUNT S_base blocks=%d/%d (kappa in [0,%.0f]) minD=%.4e\n",NB_BASE_READ,NB25,NB25*BW,mn);
+   for(s=0;s<NBASE;s++){ double mnb=INF_; for(i=0;i<NB_B[s];i++) if(BD_BOK[s][i]&&BD_B[s][i]<mnb) mnb=BD_B[s][i];
+    printf("COUNT P_%d (Hj>=%.2f) blocks=%d/%d (kappa in [0,%.0f]) minD=%.4e\n",s,H_BASE[s],NB_B_READ[s],NB_B[s],NB_B[s]*BW,mnb); }
    for(s=0;s<NSTRIP;s++){ double mns=INF_; for(i=0;i<NB_S[s];i++) if(BD_SOK[s][i]&&BD_S[s][i]<mns) mns=BD_S[s][i];
     printf("COUNT S_%d (Hj=%.5f) blocks=%d/%d (kappa in [0,%.0f]) minD=%.4e\n",s,0.25-(s+1)/32.0,NB_S_READ[s],NB_S[s],NB_S[s]*BW,mns); }
   }
-  fronts(j0,j1); return 0; }
- printf("usage: C strip b0 b1 | F [j0 j1] < blocks | T jrow 16M\n"); return 1;
+  ngap=fronts(j0,j1); return ngap?1:0; }
+ printf("usage: B p b0 b1 | C strip b0 b1 | F [j0 j1] < blocks | T jrow 16M\n"); return 1;
 }
