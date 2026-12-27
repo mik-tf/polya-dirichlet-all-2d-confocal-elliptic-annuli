@@ -2,7 +2,7 @@
 
 **Author:** Michaël Perreault (ORCID [0009-0003-0017-7658](https://orcid.org/0009-0003-0017-7658), Independent researcher)
 
-Version 1.0.1, 2026-12-20.
+Version 1.1, 2026-12-27.
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25455896.svg)](https://doi.org/10.5281/zenodo.25455896)
 
