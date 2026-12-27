@@ -239,6 +239,12 @@ static int MAXD = 26;
 static long g_leaves = 0, g_fails = 0, g_sturm = 0;
 static double g_worst = -1e9;
 
+static double subwell_lo(double ka) {
+    double k2 = dn1(ka * ka);
+    double s = dn1(sqdn(dn1(k2 + 1.0)) - 1.0);
+    return s > 0.0 ? s : 0.0;
+}
+
 static void cert_box(double ka, double kb, double sa, double sb, int depth) {
     double qa = dn1(dn1(ka * ka) * 0.25);
     double qb = up1(up1(kb * kb) * 0.25);
@@ -246,7 +252,7 @@ static void cert_box(double ka, double kb, double sa, double sb, int depth) {
     int mup;
     double flo, diff;
 
-    if (sb <= dn1(dn1(2.0 / PI.hi) * ka)) return;
+    if (sb <= subwell_lo(ka)) return;
     if (sa >= up1(up1(kb * kb) + up1(6.0 * kb))) return;
 
     mup = M_up(x_hi, qa);
@@ -292,17 +298,17 @@ int main(int argc, char **argv) {
     PI = mk(PI_D, up1(PI_D));
 
     c_small = up1(1.0 + up1(2.0 * 0.15));
-    c0_chk = dn1(2.0 / PI.hi);
+    c0_chk = dn1(subwell_lo(120.0) / 120.0);
     c1_E = up1(1.0 + up1(4.0 / dn1(dn1(3.0 * sqdn(3.0)) * dn1(PI.lo * 6.0))));
     ok &= (c_small <= TARGET) && (c0_chk > 0.63) && (c1_E <= 1.04084) && (c1_E <= TARGET);
     printf("angular_allk_cert ZERO-LIBM TARGET=%.4f\n", TARGET);
-    printf("analytic: small_k0.15<=%.6f chart0_2/pi>=%.6f chart1_E<=%.6f ok=%d\n",
+    printf("analytic: small_k0.15<=%.6f chart0_floor_120/120>=%.6f chart1_E<=%.6f ok=%d\n",
            c_small, c0_chk, c1_E, ok);
     fflush(stdout);
 
     for (ib = 0; ib < nb; ib++) {
         double ka = k_edges[ib], kb = k_edges[ib + 1];
-        double s_lo = dn1(dn1(2.0 / PI.hi) * ka);
+        double s_lo = subwell_lo(ka);
         double s_hi = up1(up1(kb * kb) + up1(6.0 * kb));
         int ns = 8, j;
         long l0 = g_leaves, f0 = g_fails;

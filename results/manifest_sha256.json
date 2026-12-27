@@ -16,14 +16,14 @@
     {
       "path": "code/radial_dirichlet_constants_cert.c",
       "role": "Dirichlet radial constant C_D* <= 0.2667",
-      "sha256": "48b3e6828266c2a19436e633c82ddbd64aa5e429c6098f0495f077056d834d40",
-      "bytes": 10015
+      "sha256": "64237b6f68cb0460ab3cbeb63a6c44d92817d740b6e7943237c104938de062ef",
+      "bytes": 15854
     },
     {
       "path": "code/radial_first_zero_cert.c",
       "role": "Unconditional first-zero floor Phi_1 >= Phi_Ai-0.03",
-      "sha256": "92c0a9cea904f7af029f176dc03798c66201911fbc6f9364e0d6b0e7170e62bc",
-      "bytes": 12663
+      "sha256": "fa64a375e515f676194e414d8ee9bab6dddf259b1920b288b72ec3b86e30d28d",
+      "bytes": 12754
     },
     {
       "path": "code/thin_radial_offset_cert.c",
@@ -40,14 +40,14 @@
     {
       "path": "code/outer_low_h_cert.c",
       "role": "Large-mu_1 M_out(h) on h in [0.03125, 0.25]",
-      "sha256": "382d8fdaed5e6e7ed542fd968d81f3b395cb320e845e9d3eb36351e9783061b9",
-      "bytes": 37872
+      "sha256": "528490c23b4f9fa3895769976e7fd9df9a5d7d64ee663cd8e30cb4f3ac73fff6",
+      "bytes": 37897
     },
     {
       "path": "code/outer_halfplane_cert.c",
       "role": "Thick half-plane H_out=5.25 and M_out on [0.25,5.25)",
-      "sha256": "a0dd272c717317cd52932b7e1acf2eab6644d7d5ed517465ad2bcb0b3f4fe21d",
-      "bytes": 37629
+      "sha256": "74f6c09167ec1e7d13f23078e9f863841e592780dfd7964010e7ec8441b2f11c",
+      "bytes": 37654
     },
     {
       "path": "code/angular_highk_cert.c",
@@ -58,8 +58,8 @@
     {
       "path": "code/angular_allk_cert.c",
       "role": "Global all-k angular Mathieu remainder E_ang<=1.32",
-      "sha256": "ccfcb6aa2558379c2d309e218c5e10a0a4de0213555333bc56646975b33be234",
-      "bytes": 12120
+      "sha256": "3e6b48228322d8c81fe6f0023b4783e9204a3098c40bb3e92cc05212a1107bbd",
+      "bytes": 12267
     },
     {
       "path": "code/global_ktail_cert.c",
@@ -94,8 +94,8 @@
     {
       "path": "results/angular_allk.txt",
       "role": "Certified -O0 == -O2 transcript",
-      "sha256": "fab9ec6d6d60e9a058fab89a17ffe772585a480948a9f5a6e67ccc3ecb637490",
-      "bytes": 741
+      "sha256": "6a08588e0ce57df1d6996f9fea512af905875546d9e06fd3d53556851958c8a0",
+      "bytes": 750
     },
     {
       "path": "results/angular_highk.txt",
@@ -172,8 +172,8 @@
     {
       "path": "results/radial_dirichlet_constants.txt",
       "role": "Certified -O0 == -O2 transcript",
-      "sha256": "bfc67e1092df403f9d8ea444852ac1a99066f2024e6ab4ea3794d2ac40465901",
-      "bytes": 1183
+      "sha256": "5f8cca36a3d9a54d18e6cb36d41366bc6c6b74e3a8ed9475a2cece92458e8a5a",
+      "bytes": 717
     },
     {
       "path": "results/radial_first_zero_cover.txt",

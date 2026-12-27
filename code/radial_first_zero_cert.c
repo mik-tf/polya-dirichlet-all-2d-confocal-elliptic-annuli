@@ -185,5 +185,10 @@ int main(int argc, char **argv){ int ch, sl, ns; long i = 0, ia, ib;
   for (ia = 0; ia < 8; ia++) for (ib = 0; ib < 32; ib++, i++) if (i % ns == sl) solve(WEBER, ia/32.0, (ia + 1)/32.0, ib/4.0, (ib + 1)/4.0, 0, -9);
   for (ia = 0; ia < 65; ia++) for (ib = 0; ib < 64; ib++, i++) if (i % ns == sl) solve(EXPC, UT + ia/8.0, UT + (ia + 1)/8.0, (double)ib, ib + 1.0, 0, -9);
   for (ib = 0; ib < 64; ib++, i++) if (i % ns == sl) solve(TAIL, UT, UT, (double)ib, ib + 1.0, 0, -9);
-  for (ch = 0; ch < 4; ch++) printf("%s leaves %ld runs %ld skip %ld fail %ld maxdep %d minphi %.9f at [%a,%a]x[%a,%a]\n", cname[ch], nleaf[ch], nrun[ch], nskip[ch], nfail[ch], maxdep[ch], minphi[ch], minbox[ch][0], minbox[ch][1], minbox[ch][2], minbox[ch][3]);
-  printf("cells %ld\n", ncell_total); return 0; }
+  { long tot_fail = 0;
+    for (ch = 0; ch < 4; ch++) {
+      tot_fail += nfail[ch];
+      printf("%s leaves %ld runs %ld skip %ld fail %ld maxdep %d minphi %.9f at [%a,%a]x[%a,%a]\n", cname[ch], nleaf[ch], nrun[ch], nskip[ch], nfail[ch], maxdep[ch], minphi[ch], minbox[ch][0], minbox[ch][1], minbox[ch][2], minbox[ch][3]);
+    }
+    printf("cells %ld\n", ncell_total);
+    return tot_fail ? 1 : 0; } }

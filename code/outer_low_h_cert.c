@@ -528,13 +528,13 @@ static void kcell_strip(double ka,double kb,double ra2,double r2hi,int dep){
    }
   }
   if(Xl>=MMX) g_bad=1;
-  g=1.0-C/((1.0-DT)*ka*ka*0.25);
+  g=1.0-DT-C/(ka*ka*0.25);
   if(!(g-ra2>=smin)){
    if(dep<KDEP){ double km=0.5*(ka+kb); SPLITS++; kcell_strip(km,kb,ra2,r2hi,dep+1); kcell_strip(ka,km,ra2,r2hi,dep+1); return; }
    g=ra2+smin; }
   rb2=g<r2hi?g:r2hi;
   T0=fd1(fd1(fd1(1-rb2)*T0k)*0.25);
-  D=fd1(fd1(T0-C)/T0);
+  D=(T0>=C)?fd1(fd1(T0-C)/fu1(fu1(ka*ka)*0.25)):-1.0;
   if(D<MN_CUR) MN_CUR=D;
   CELLS++; ra2=rb2; } }
 static void count_blocks_strip(int s,int b0,int b1){ int b,i;

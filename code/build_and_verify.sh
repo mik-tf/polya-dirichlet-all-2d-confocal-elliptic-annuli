@@ -95,6 +95,10 @@ for f in \
   test "$h0" = "$h2"
   cmp -s "$OUT_O0/$f" "$OUT_O2/$f"
   printf "BYTE_IDENTICAL -O0 == -O2  %s  sha256=%s\n" "$f" "$h2" | tee -a "$REPORT"
+  if grep -qE '\bFAIL\b|AUDIT FAIL|nfail=[1-9]|fail=[1-9]|g_bad=[1-9]' "$OUT_O2/$f"; then
+    echo "ERROR: failure marker found in $f" >&2
+    exit 1
+  fi
 done
 
 if [ "$MODE" = "--full" ]; then
